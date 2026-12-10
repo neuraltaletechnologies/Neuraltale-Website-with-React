@@ -72,7 +72,7 @@ const products = [
   {
     name: 'Mali Up',
     description: 'Manage sales, invoices, inventory, and reporting from one app.',
-    url: 'https://maliup.neuraltale.com',
+    url: 'https://maliup.app',
   },
   {
     name: 'Neurashop',

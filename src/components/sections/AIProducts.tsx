@@ -60,7 +60,7 @@ export default function AIProducts() {
         { icon: FaChartLine, text: 'Sales, Invoicing, Inventory, Finance, CRM, Analytics' }
       ],
       cta: 'Explore Mali Up',
-      link: 'https://maliup.neuraltale.com'
+      link: 'https://maliup.app'
     },
     {
       name: 'Neurashop',

@@ -103,7 +103,7 @@ const projectShowcases: ProjectShowcase[] = [
   {
     id: 3,
     name: 'Mali Up',
-    url: 'https://maliup.neuraltale.com',
+    url: 'https://maliup.app',
     image: '/Mali%20Up.png',
     description: 'A multi-tenant mobile-first business management product that supports sales, invoicing, inventory, and analytics for African SMBs.',
     focus: 'Mobile-first SaaS for SMB operations',

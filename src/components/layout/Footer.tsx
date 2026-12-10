@@ -1,279 +1,90 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import { useInView } from 'react-intersection-observer'
+import Image from 'next/image'
 import Link from 'next/link'
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  ArrowUp,
-  Github,
-  Twitter,
-  Linkedin,
-  Instagram
-} from 'lucide-react'
-import Logo from '@/components/ui/Logo'
-import type { SocialLink, NavItem } from '@/types'
+import { ArrowUpRight, Github, Instagram, Linkedin, Twitter } from 'lucide-react'
 
-const footerLinks = {
-  services: [
-    { title: 'Enterprise Solutions', href: '/services#enterprise' },
-    { title: 'Cloud Computing', href: '/services#infrastructure' },
-    { title: 'Software Development', href: '/services#development' },
-    { title: 'IT Consulting', href: '/services#consulting' },
-  ],
-  company: [
-    { title: 'About Us', href: '/about' },
-    { title: 'Our Services', href: '/services' },
-    { title: 'Contact Us', href: '/contact' },
-    { title: 'Get Quote', href: '/services#quote' },
-  ],
-  resources: [
-    { title: 'Documentation', href: '/services' },
-    { title: 'Case Studies', href: '/about' },
-    { title: 'Technology Blog', href: '/about' },
-    { title: 'Support', href: '/contact' },
-  ],
-  legal: [
-    { title: 'Privacy Policy', href: '/privacy' },
-    { title: 'Terms of Service', href: '/terms' },
-    { title: 'Cookie Policy', href: '/cookies' },
-    { title: 'GDPR Compliance', href: '/gdpr' },
-  ]
-}
-
-const socialLinks: SocialLink[] = [
-  { name: 'GitHub', href: 'https://github.com/neuraltaletechnologies', icon: 'Github' },
-  { name: 'Twitter', href: 'https://twitter.com/neuraltaletech', icon: 'Twitter' },
-  { name: 'LinkedIn', href: 'https://linkedin.com/company/neuraltale', icon: 'Linkedin' },
-  { name: 'Instagram', href: 'https://instagram.com/neuraltaletechnologiestz', icon: 'Instagram' },
+const linkGroups = [
+  {
+    title: 'Services',
+    links: [
+      { label: 'Custom software', href: '/services#development' },
+      { label: 'IT infrastructure', href: '/services#infrastructure' },
+      { label: 'Equipment supply', href: '/services#equipment' },
+      { label: 'Technology consulting', href: '/services#consulting' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About us', href: '/about' },
+      { label: 'Case studies', href: '/case-studies' },
+      { label: 'Careers', href: '/careers' },
+      { label: 'Blog', href: '/blog' },
+      { label: 'Support', href: '/support' },
+    ],
+  },
 ]
 
-const iconMap = {
-  Github,
-  Twitter,
-  Linkedin,
-  Instagram,
-}
+const socialLinks = [
+  { label: 'LinkedIn', href: 'https://linkedin.com/company/neuraltale', icon: Linkedin },
+  { label: 'Instagram', href: 'https://instagram.com/neuraltaletechnologiestz', icon: Instagram },
+  { label: 'GitHub', href: 'https://github.com/neuraltaletechnologies', icon: Github },
+  { label: 'X', href: 'https://twitter.com/neuraltaletech', icon: Twitter },
+]
 
 export default function Footer() {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1
-  })
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   return (
-    <footer className="relative bg-[#002855] border-t border-gray-700 overflow-hidden text-white">
-      {/* Background Pattern */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-hex-pattern opacity-5" />
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-amber-500/3 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-neon-purple/3 rounded-full blur-3xl" />
-      </div>
-
-      <div ref={ref} className="relative z-10">
-        {/* Newsletter Section */}
-       
-
-        {/* Main Footer Content */}
-        <div className="py-16">
-         
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
-              {/* Brand Section */}
-              
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.1 }}
-                className="lg:col-span-2"
-              >
-             
-                {/* Newsletter Section */}
-                 
-                 <div className="max-w-7xl mx-auto">
-            <div>
-              <h3 className="text-1xl md:text-2xl font-bold text-white ">
-                Stay Updated with <span className="text-amber-500">NEURALTALE</span>
-              </h3>
-              <p className="text-gray-300 text-sm mb-4 mt-3 max-w-2xl mx-auto">
-                Get the latest insights on technology trends, industry news, and NEURALTALE updates delivered to your inbox.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row max-w-md mx-auto gap-2">
-                <motion.input
-                  whileFocus={{ scale: 1.02 }}
-                  type="email"
-                  placeholder="Enter your email"
-                  className="flex-1 px-2 py-2 rounded-lg bg-gray-800/50 border border-gray-600 text-white placeholder-gray-400 focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 transition-all duration-300"
-                />
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-3 py-3 bg-amber-500 text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300"
-                >
-                  Subscribe
-                </motion.button>
-              </div>
-            </div>
+    <footer className="bg-[#071a30] text-slate-300">
+      <div className="site-container">
+        <div className="grid gap-x-8 gap-y-9 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_0.75fr_1fr] lg:py-16">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <Link href="/" aria-label="Neuraltale home" className="inline-flex items-center gap-2 text-xl font-bold tracking-tight text-white">
+              <Image src="/logo.svg" alt="" width={34} height={34} className="rounded-md bg-white" />
+              Neuraltale
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-6">Custom software, IT infrastructure, and equipment for businesses in Tanzania.</p>
           </div>
 
-                {/* Contact Info */}
-                <div className="space-y-3 mt-7">
-                  <div className="flex items-center space-x-3 text-gray-300">
-                    <Mail className="w-5 h-5 text-neon-blue" />
-                    <a href="mailto:helpdesk@neuraltale.com" className="hover:text-neon-blue transition-colors">helpdesk@neuraltale.com</a>
-                  </div>
-                  <div className="flex items-center space-x-3 text-gray-300">
-                    <Phone className="w-5 h-5 text-neon-blue" />
-                    <a href="tel:+255653520829" className="hover:text-neon-blue transition-colors">+255 653 520 829</a>
-                  </div>
-                  <div className="flex items-center space-x-3 text-gray-300">
-                    <MapPin className="w-5 h-5 text-neon-blue" />
-                    <span>Dar es Salaam, Tanzania</span>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Links Sections */}
-              {Object.entries(footerLinks).map(([category, links], categoryIndex) => (
-                <motion.div
-                  key={category}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.2 + categoryIndex * 0.1 }}
-                >
-                  <h4 className="text-white font-bold text-lg mb-4 capitalize">
-                    {category}
-                  </h4>
-                  <ul className="space-y-3">
-                    {links.map((link, linkIndex) => (
-                      <motion.li
-                        key={link.title}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={inView ? { opacity: 1, x: 0 } : {}}
-                        transition={{ delay: 0.3 + categoryIndex * 0.1 + linkIndex * 0.05 }}
-                      >
-                        <Link
-                          href={link.href}
-                          className="text-gray-400 hover:text-neon-blue transition-all duration-300 block hover:translate-x-1 transform"
-                        >
-                          {link.title}
-                        </Link>
-                      </motion.li>
-                    ))}
-                  </ul>
-                </motion.div>
-              ))}
+          {linkGroups.map(({ title, links }) => (
+            <div key={title}>
+              <h2 className="mb-4 text-sm font-semibold text-white">{title}</h2>
+              <ul className="space-y-3 text-sm">
+                {links.map(({ label, href }) => (
+                  <li key={href}><Link href={href} className="hover:text-white hover:underline">{label}</Link></li>
+                ))}
+              </ul>
             </div>
+          ))}
+
+          <div>
+            <h2 className="mb-4 text-sm font-semibold text-white">Contact</h2>
+            <address className="space-y-3 text-sm not-italic">
+              <div><a href="mailto:helpdesk@neuraltale.com" className="break-words hover:text-white hover:underline">helpdesk@neuraltale.com</a></div>
+              <div><a href="tel:+255653520829" className="hover:text-white hover:underline">+255 653 520 829</a></div>
+              <div>
+                <Link href="/location" className="inline-flex items-center gap-1.5 hover:text-white hover:underline">
+                  Dar es Salaam, Tanzania <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </address>
           </div>
         </div>
 
-        {/* Bottom Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.6 }}
-          className="border-t border-gray-800 py-8"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
-              {/* Copyright */}
-              <div className="text-gray-400 text-center md:text-left">
-                <p>&copy; 2025 NEURALTALE. All rights reserved.</p>
-                <p className="text-sm mt-1">
-                  Built with ❤️ using Next.js, TypeScript & Tailwind CSS
-                </p>
-              </div>
-
-              {/* Social Links */}
-              <div className="flex items-center space-x-6">
-                {socialLinks.map((social, index) => {
-                  const IconComponent = iconMap[social.icon as keyof typeof iconMap]
-                  return (
-                    <motion.a
-                      key={social.name}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      initial={{ opacity: 0, scale: 0 }}
-                      animate={inView ? { opacity: 1, scale: 1 } : {}}
-                      transition={{ delay: 0.7 + index * 0.1 }}
-                      whileHover={{ scale: 1.2, y: -2 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="w-10 h-10 rounded-lg glass border border-gray-700 hover:border-neon-blue/50 flex items-center justify-center text-gray-400 hover:text-neon-blue transition-all duration-300"
-                    >
-                      <IconComponent className="w-5 h-5" />
-                    </motion.a>
-                  )
-                })}
-              </div>
-
-              {/* Back to Top */}
-              <motion.button
-                onClick={scrollToTop}
-                whileHover={{ scale: 1.1, y: -2 }}
-                whileTap={{ scale: 0.9 }}
-                className="w-12 h-12 rounded-lg glass border border-gray-700 hover:border-neon-blue/50 flex items-center justify-center text-gray-400 hover:text-neon-blue transition-all duration-300 group"
-              >
-                <ArrowUp className="w-5 h-5 group-hover:animate-bounce" />
-              </motion.button>
-            </div>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 py-5 text-xs">
+          <p>&copy; Neuraltale. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/privacy" className="hover:text-white hover:underline">Privacy</Link>
+            <Link href="/terms" className="hover:text-white hover:underline">Terms</Link>
+            <Link href="/sitemap-page" className="hover:text-white hover:underline">Sitemap</Link>
           </div>
-        </motion.div>
-
-        {/* Floating Elements */}
-        <div className="absolute inset-0 pointer-events-none">
-          {[...Array(12)].map((_, i) => {
-            // Predefined positions to avoid hydration mismatches
-            const positions = [
-              { left: 94.2, top: 99.3 },
-              { left: 15.8, top: 39.6 },
-              { left: 58.7, top: 66.3 },
-              { left: 60.0, top: 48.4 },
-              { left: 0.5, top: 48.7 },
-              { left: 83.2, top: 25.6 },
-              { left: 27.6, top: 85.7 },
-              { left: 42.9, top: 11.3 },
-              { left: 85.4, top: 21.5 },
-              { left: 13.9, top: 11.6 },
-              { left: 61.3, top: 82.2 },
-              { left: 50.2, top: 99.1 }
-            ]
-            const position = positions[i] || { left: 50, top: 50 }
-            const duration = 10 + (i * 0.5) // Deterministic duration based on index
-            const delay = i * 0.25 // Deterministic delay based on index
-            
-            return (
-              <motion.div
-                key={i}
-                className="absolute"
-                style={{
-                  left: `${position.left}%`,
-                  top: `${position.top}%`,
-                }}
-                animate={{
-                  y: [0, -30, 0],
-                  x: [0, 15, -15, 0],
-                  rotate: [0, 360],
-                  opacity: [0.1, 0.3, 0.1],
-                }}
-                transition={{
-                  duration: duration,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  delay: delay,
-                }}
-              >
-                <div className="w-1 h-1 bg-amber-500 rounded-full" />
-              </motion.div>
-            )
-          })}
+          <ul className="flex gap-1">
+            {socialLinks.map(({ label, href, icon: Icon }) => (
+              <li key={href}>
+                <a href={href} aria-label={label} className="grid size-9 place-items-center rounded-md hover:bg-white/10 hover:text-white">
+                  <Icon size={16} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

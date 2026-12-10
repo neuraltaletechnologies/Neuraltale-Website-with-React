@@ -17,17 +17,13 @@ export const useEmailForm = (): UseEmailFormReturn => {
   const [isSuccess, setIsSuccess] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // Initialize EmailJS when hook is first used
-  useState(() => {
-    initEmailJS()
-  })
-
   const submitForm = async (data: any, formType: FormType): Promise<void> => {
     setIsSubmitting(true)
     setError(null)
     setIsSuccess(false)
 
     try {
+      initEmailJS()
       let success = false
 
       switch (formType) {

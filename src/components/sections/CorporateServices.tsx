@@ -254,13 +254,14 @@ const CorporateServicesPage = () => {
         </section>
 
         {/* Services Grid */}
-        <section id="quote" className="py-16">
+        <section id="quote" className="scroll-mt-20 py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {filteredServices.map((service, index) => (
+              {filteredServices.map((service) => (
                 <div
                   key={service.title}
-                  className="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-xl hover:scale-105 transition-all duration-300"
+                  id={service.category}
+                  className="scroll-mt-24 bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-xl hover:scale-105 transition-all duration-300"
                 >
                   <div className="p-8">
                     <div className="flex items-center mb-6">

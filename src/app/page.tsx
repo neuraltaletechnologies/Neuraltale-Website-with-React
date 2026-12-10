@@ -1,51 +1,17 @@
 import type { Metadata } from 'next'
-import dynamic from 'next/dynamic'
+import ContactForm from '@/components/sections/ContactForm'
+import Hero from '@/components/sections/Hero'
+import HomeOverview from '@/components/sections/HomeOverview'
 import StructuredData from '@/components/SEO/StructuredData'
 import ResourceHints from '@/components/utils/ResourceHints'
 import { organizationSchema, localBusinessSchema, serviceSchemas, logoSchema, websiteSchema, productCatalogSchema, storeSchema } from '@/lib/seo'
 
-// Critical above-the-fold component - load immediately with high priority
-const Hero = dynamic(() => import('@/components/sections/Hero'), {
-  ssr: true,
-  loading: () => <div className="min-h-screen bg-[#002855]" />,
-})
-
-// Below-the-fold components - keep SSR for static generation
-const About = dynamic(() => import('@/components/sections/About'), {
-  loading: () => <div className="min-h-[400px] bg-gray-50" />,
-})
-
-const ServicesGrid = dynamic(() => import('@/components/sections/ServicesGrid'), {
-  loading: () => <div className="min-h-[600px] bg-white" />,
-})
-
-const StatsCounter = dynamic(() => import('@/components/sections/StatsCounter'), {
-  loading: () => <div className="min-h-[300px] bg-gray-50" />,
-})
-
-const Testimonials = dynamic(() => import('@/components/sections/Testimonials'), {
-  loading: () => <div className="min-h-[500px] bg-white" />,
-})
-
-const ContactForm = dynamic(() => import('@/components/sections/ContactForm'), {
-  loading: () => <div className="min-h-[600px] bg-gray-50" />,
-})
-
-const EshopShowcase = dynamic(() => import('@/components/sections/EshopShowcase'), {
-  loading: () => <div className="min-h-[400px] bg-gray-50" />,
-})
-
-const AIProducts = dynamic(() => import('@/components/sections/AIProducts'), {
-  loading: () => <div className="min-h-[400px] bg-[#002855]" />,
-})
-
-const LocationMap = dynamic(() => import('@/components/sections/LocationMap'), {
-  loading: () => <div className="min-h-[500px] bg-gray-50" />,
-})
+const title = 'Technology Solutions & Enterprise IT in Tanzania'
+const description = 'Neuraltale builds custom software, deploys IT infrastructure and business networks, and supplies equipment for businesses in Dar es Salaam and across Tanzania.'
 
 export const metadata: Metadata = {
-  title: 'Technology Solutions & Enterprise IT Provider Tanzania | Neuraltale',
-  description: 'Leading technology solutions provider in Tanzania. Custom software development, AI integration, M-Pesa payment systems, IoT solutions, cloud infrastructure, and digital transformation services. Enterprise IT infrastructure with Dell, HP, Lenovo equipment. TP-Link Omada & UniFi network solutions for hotels and businesses in Dar es Salaam.',
+  title,
+  description,
   keywords: [
     // Technology Solutions (Primary)
     'technology solutions Tanzania',
@@ -97,23 +63,18 @@ export const metadata: Metadata = {
     'network installation Dar es Salaam'
   ],
   openGraph: {
-    title: 'Buy Laptops, Computers, Smartphones Tanzania | Best Computer Shop Dar es Salaam',
-    description: 'Shop Dell, HP, Lenovo, Apple MacBook laptops, desktop computers, gaming PCs, smartphones, SSDs, computer mouse, keyboards, monitors, printers in Tanzania. Best IT equipment supplier Dar es Salaam with competitive prices and fast delivery. Computer accessories, peripherals, networking equipment.',
-    url: 'https://neuraltale.com',
+    title: `${title} | Neuraltale`,
+    description,
+    url: '/',
     type: 'website',
-    images: [
-      {
-        url: 'https://neuraltale.com/og-home.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Neuraltale - IT Equipment Supplier Tanzania'
-      }
-    ]
+    siteName: 'Neuraltale',
+    images: [{ url: '/enterprise-it.webp', width: 1120, height: 1120, alt: 'Two IT professionals in a networking room' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Buy Laptops, Computers, Smartphones Tanzania | Computer Shop Dar es Salaam',
-    description: 'Shop Dell, HP, Lenovo, Apple MacBook laptops, desktop computers, gaming PCs, smartphones, SSDs, computer accessories in Tanzania. Best prices Dar es Salaam.'
+    title: `${title} | Neuraltale`,
+    description,
+    images: ['/enterprise-it.webp'],
   }
 }
 
@@ -156,16 +117,10 @@ export default function Home() {
       <StructuredData data={homePageSchema} />
       <StructuredData data={logoSchema} />
       <StructuredData data={websiteSchema} />
-      <main className="min-h-screen bg-white overflow-hidden">
+      <main className="min-h-screen bg-white">
         <Hero />
-        <About />
-        <AIProducts />
-        <ServicesGrid />
-        <StatsCounter />
-        <Testimonials />
-        <LocationMap />
+        <HomeOverview />
         <ContactForm />
-        
       </main>
     </>
   )

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import BlogPost from '@/components/sections/BlogPost'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/blog/domain-types-guide-tanzania/' },
   title: 'Complete Guide to Domain Types in Tanzania: .com, .co.tz, .org - Which Should You Choose?',
   description: 'Comprehensive guide to domain extensions for Tanzanian businesses. Learn the differences between .com, .co.tz, .org, .net and which domain type is best for your business goals.',
   keywords: [

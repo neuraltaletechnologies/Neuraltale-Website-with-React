@@ -1084,7 +1084,7 @@ Print this checklist for your vendor meetings:
       "datePublished": "2025-01-05",
       "dateModified": "2025-01-05",
       "image": "https://neuraltale.com/blog/sme-networking-questions-guide.jpg",
-      "url": "https://Neuraltale.co.tz/blog/sme-networking-questions-before-buying"
+      "url": "https://neuraltale.com/blog/sme-networking-questions-before-buying/"
     }
   }
 }
@@ -1097,7 +1097,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: blogPost.title,
     description: blogPost.excerpt,
-    url: `https://Neuraltale.co.tz/blog/${blogPost.slug}`,
+    url: `/blog/${blogPost.slug}/`,
     siteName: 'Neuraltale Technologies',
     images: [
       {
@@ -1121,7 +1121,7 @@ export const metadata: Metadata = {
     creator: '@Neuraltaletz',
   },
   alternates: {
-    canonical: `https://Neuraltale.co.tz/blog/${blogPost.slug}`,
+    canonical: `/blog/${blogPost.slug}/`,
   },
   robots: {
     index: true,

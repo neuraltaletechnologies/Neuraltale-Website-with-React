@@ -2,7 +2,6 @@ import { Inter, JetBrains_Mono } from 'next/font/google'
 import '../styles/globals.css'
 import { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
-import StructuredData from '@/components/SEO/StructuredData'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import CookieConsent from '@/components/ui/CookieConsent'
@@ -200,7 +199,6 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="//www.google-analytics.com" />
         <meta name="msapplication-TileColor" content="#002855" />
         <meta name="msapplication-config" content="/browserconfig.xml" />
-        <link rel="canonical" href="https://neuraltale.com" />
         
         {/* Favicon - SVG preferred, PNG fallback */}
         <link rel="icon" type="image/svg+xml" href="/logo.svg" />
@@ -244,7 +242,6 @@ export default function RootLayout({
           </noscript>
         )}
         
-        <StructuredData />
         <Navbar />
         <div id="root">
           {children}

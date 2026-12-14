@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/privacy/' },
   title: 'Privacy Policy | NEURALTALE',
   description: 'Privacy policy and cookie information for NEURALTALE website. Learn how we collect, use, and protect your personal information.',
   robots: 'index, follow'

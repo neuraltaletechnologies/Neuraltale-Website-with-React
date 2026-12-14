@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/terms/' },
   title: 'Terms of Service - NeuralTale Technologies',
   description: 'Terms and conditions for using NeuralTale Technologies services, purchasing IT equipment, and custom software development in Tanzania.',
   openGraph: {

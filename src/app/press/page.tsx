@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Press & Media Kit | Neuraltale Technologies',
     description: 'Download high-quality media resources, brand assets, and press information for Neuraltale Technologies.',
-    url: 'https://Neuraltale.co.tz/press',
+    url: '/press/',
     siteName: 'Neuraltale Technologies',
     images: [
       {
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     creator: '@Neuraltaletz',
   },
   alternates: {
-    canonical: 'https://Neuraltale.co.tz/press',
+    canonical: '/press/',
   },
   robots: {
     index: true,
@@ -58,18 +58,18 @@ const pressSchema = {
   "@type": "WebPage",
   "name": "Press & Media Kit",
   "description": "Media resources, brand assets, and press information for Neuraltale Technologies.",
-  "url": "https://Neuraltale.co.tz/press",
+  "url": "https://neuraltale.com/press/",
   "inLanguage": "en-US",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Neuraltale Technologies",
-    "url": "https://Neuraltale.co.tz"
+    "url": "https://neuraltale.com/"
   },
   "about": {
     "@type": "Organization",
     "name": "Neuraltale Technologies",
-    "url": "https://Neuraltale.co.tz",
-    "logo": "https://Neuraltale.co.tz/media/logo-primary.png",
+    "url": "https://neuraltale.com/",
+    "logo": "https://neuraltale.com/logo.png",
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+255-123-456-789",

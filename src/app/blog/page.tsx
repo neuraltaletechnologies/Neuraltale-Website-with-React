@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import BlogList from '@/components/sections/BlogList'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/blog/' },
   title: 'Technology Blog | Network Setup Guides & M-Pesa Integration Tips | Neuraltale',
   description: 'Expert guides on TP-Link Omada vs UniFi for hotels, M-Pesa captive portal setup, domain types for Tanzanian businesses, and networking tips for SMEs in Tanzania.',
   keywords: [

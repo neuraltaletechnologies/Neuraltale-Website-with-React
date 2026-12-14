@@ -145,15 +145,6 @@ export const organizationSchema = {
   ]
 }
 
-// Google Logo Schema - Specific for search results logo
-export const logoSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  url: "https://neuraltale.com",
-  logo: "https://neuraltale.com/logo.png"
-}
-
-// Website Schema with logo
 export const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -163,14 +154,6 @@ export const websiteSchema = {
   description: "Leading technology solutions provider in Tanzania offering custom software development, AI integration, M-Pesa payment systems, and enterprise IT infrastructure",
   publisher: {
     "@id": "https://neuraltale.com/#organization"
-  },
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: "https://neuraltale.com/search?q={search_term_string}"
-    },
-    "query-input": "required name=search_term_string"
   }
 }
 

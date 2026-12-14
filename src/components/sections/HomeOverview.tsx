@@ -71,8 +71,8 @@ const projects = [
 const products = [
   {
     name: 'Mali Up',
-    description: 'Manage sales, invoices, inventory, and reporting from one app.',
-    url: 'https://maliup.app',
+    description: 'Our POS, invoicing, and stock management app for Tanzanian small businesses.',
+    url: 'https://maliup.app/',
   },
   {
     name: 'Neurashop',

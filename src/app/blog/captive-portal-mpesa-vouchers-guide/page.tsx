@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import BlogPost from '@/components/sections/BlogPost'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/blog/captive-portal-mpesa-vouchers-guide/' },
   title: 'How to Deploy Captive Portal with M-Pesa Vouchers - Complete Step-by-Step Guide',
   description: 'Complete tutorial for creating Wi-Fi hotspot with M-Pesa voucher system in Tanzania. Includes API integration, portal setup, and monetization strategies for hotels and cafes.',
   keywords: [

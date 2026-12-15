@@ -4,7 +4,7 @@ import Hero from '@/components/sections/Hero'
 import HomeOverview from '@/components/sections/HomeOverview'
 import StructuredData from '@/components/SEO/StructuredData'
 import ResourceHints from '@/components/utils/ResourceHints'
-import { organizationSchema, localBusinessSchema, serviceSchemas, logoSchema, websiteSchema, productCatalogSchema, storeSchema } from '@/lib/seo'
+import { organizationSchema, localBusinessSchema, serviceSchemas, websiteSchema, productCatalogSchema, storeSchema } from '@/lib/seo'
 
 const title = 'Technology Solutions & Enterprise IT in Tanzania'
 const description = 'Neuraltale builds custom software, deploys IT infrastructure and business networks, and supplies equipment for businesses in Dar es Salaam and across Tanzania.'
@@ -12,6 +12,7 @@ const description = 'Neuraltale builds custom software, deploys IT infrastructur
 export const metadata: Metadata = {
   title,
   description,
+  alternates: { canonical: '/' },
   keywords: [
     // Technology Solutions (Primary)
     'technology solutions Tanzania',
@@ -91,7 +92,15 @@ const homePageSchema = [
     "@id": "https://neuraltale.com/#webpage",
     "url": "https://neuraltale.com",
     "name": "Technology Solutions & Enterprise IT Provider Tanzania | Neuraltale",
-    "description": "Leading technology solutions provider in Tanzania. Custom software development, AI integration, M-Pesa payment systems, IoT solutions, cloud infrastructure, and enterprise IT equipment for businesses in Dar es Salaam.",
+    "description": description,
+    "isPartOf": { "@id": websiteSchema['@id'] },
+    "mentions": {
+      "@type": "SoftwareApplication",
+      "@id": "https://maliup.app/#product",
+      "name": "Mali Up",
+      "url": "https://maliup.app/",
+      "publisher": { "@id": organizationSchema['@id'] }
+    },
     "breadcrumb": {
       "@type": "BreadcrumbList", 
       "itemListElement": [
@@ -115,7 +124,6 @@ export default function Home() {
     <>
       <ResourceHints />
       <StructuredData data={homePageSchema} />
-      <StructuredData data={logoSchema} />
       <StructuredData data={websiteSchema} />
       <main className="min-h-screen bg-white">
         <Hero />

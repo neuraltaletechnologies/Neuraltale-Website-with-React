@@ -71,8 +71,8 @@ const projects = [
 const products = [
   {
     name: 'Mali Up',
-    description: 'Manage sales, invoices, inventory, and reporting from one app.',
-    url: 'https://maliup.app',
+    description: 'Our POS, invoicing, and stock management app for Tanzanian small businesses.',
+    url: 'https://maliup.app/',
   },
   {
     name: 'Neurashop',
@@ -84,52 +84,44 @@ const products = [
 export default function HomeOverview() {
   return (
     <>
-      <div className="border-b border-slate-200 bg-[#f5f7fa]">
+      <div className="border-b border-black/10 bg-[#242429]">
         <div className="site-container flex flex-col gap-4 py-6 lg:flex-row lg:items-center lg:gap-10">
-          <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.12em] text-slate-600">Technology we work with</p>
-          <ul className="flex flex-1 flex-wrap items-center gap-x-6 gap-y-3 text-[1.02rem] font-bold tracking-tight text-slate-600 sm:justify-between sm:gap-x-8 sm:text-xl">
+          <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.12em] text-[#cdcbd8]">Technology we work with</p>
+          <ul className="flex flex-1 flex-wrap items-center gap-x-6 gap-y-3 text-[1.02rem] font-bold tracking-tight text-white sm:justify-between sm:gap-x-8 sm:text-xl">
             {technologies.map((brand) => <li key={brand}>{brand}</li>)}
           </ul>
         </div>
       </div>
 
-      <section id="services" aria-labelledby="services-title" className="site-section scroll-mt-20">
-        <div className="site-container">
-          <div className="mb-9 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
-            <div>
-              <p className="section-label">What we do</p>
-              <h2 id="services-title" className="section-title">Technology services for business</h2>
-            </div>
-            <Link href="/services" className="site-text-link">View all services <ArrowRight size={17} aria-hidden="true" /></Link>
+      <section id="services" aria-labelledby="services-title" className="site-section scroll-mt-20 bg-[#f5f4f1] text-[#191a1d]">
+        <div className="site-container grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div>
+            <h2 id="services-title" className="max-w-[10em] text-[clamp(2.4rem,5vw,4.4rem)] font-semibold leading-none tracking-[-0.065em]">What can we help you with?</h2>
+            <Link href="/services" className="site-text-link mt-5">View all services <ArrowUpRight size={17} aria-hidden="true" /></Link>
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="border-t border-black/25">
             {services.map(({ name, description, category, href, icon: Icon }) => (
-              <li key={category}>
-                <Link
-                  href={href ?? `/services#${category}`}
-                  className="group block h-full rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-[#b3c0cf] hover:bg-[#f7f9fc] sm:p-7"
-                >
-                  <div className="mb-6 flex items-center justify-between">
-                    <span className="grid size-11 place-items-center rounded-lg bg-[#fff4dc] text-[#724b14]">
-                      <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
-                    </span>
-                    <ArrowUpRight size={18} className="text-slate-500 transition-colors group-hover:text-[#0c2744]" aria-hidden="true" />
-                  </div>
-                  <h3 className="text-lg font-semibold tracking-tight text-[#0c2744]">{name}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
-                </Link>
-              </li>
+              <details key={category} className="group border-b border-black/25">
+                <summary className="flex cursor-pointer list-none items-center gap-4 py-5 hover:text-[#593ccf] [&::-webkit-details-marker]:hidden">
+                  <Icon size={22} strokeWidth={1.65} aria-hidden="true" />
+                  <span className="flex-1 text-lg font-semibold tracking-tight sm:text-2xl">{name}</span>
+                  <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full border border-black/20 text-xl leading-none group-open:rotate-45">+</span>
+                </summary>
+                <div className="pb-5 pl-[2.4rem]">
+                  <p className="max-w-lg leading-7 text-slate-700">{description}</p>
+                  <Link href={href ?? `/services#${category}`} className="site-text-link mt-2">Explore {name.toLowerCase()} <ArrowRight size={16} aria-hidden="true" /></Link>
+                </div>
+              </details>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
-
-      <section id="work" aria-labelledby="work-title" className="site-section border-y border-[#ece7dc] bg-[#f8f6f1]">
+      <section id="work" aria-labelledby="work-title" className="site-section border-y border-[#dfdce7] bg-[#eeedf5]">
         <div className="site-container">
           <div className="mb-9 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
             <div>
-              <p className="section-label">Portfolio</p>
-              <h2 id="work-title" className="section-title">Selected projects</h2>
+              
+              <h2 id="work-title" className="text-[clamp(2.4rem,5vw,4.4rem)] font-semibold leading-none tracking-[-0.065em] text-[#191a1d]">Selected projects</h2>
             </div>
             <Link href="/case-studies" className="site-text-link">Read case studies <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>

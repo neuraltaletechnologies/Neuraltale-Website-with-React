@@ -1,0 +1,87 @@
+﻿.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #dadbd9;
+  color: #17191c;
+}
+.photo {
+  position: absolute;
+  inset: 0 0 0 38%;
+  z-index: -1;
+  background: #252b30;
+  mask-image: linear-gradient(90deg, transparent, #000 27%);
+}
+.photo img {
+  object-position: 50% 42%;
+  filter: saturate(.45);
+}
+.copy {
+  padding: clamp(3.5rem, 6vw, 6rem) 0;
+  max-width: 49%;
+}
+.location {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: 1.65rem;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+.copy h1 {
+  margin: 0;
+  font-size: clamp(3rem, 6.8vw, 6.35rem);
+  font-weight: 600;
+  letter-spacing: -.075em;
+  line-height: .99;
+}
+.copy h1 span {
+  display: inline-block;
+  margin-top: .06em;
+  padding: 0 .17em .085em .1em;
+  color: white;
+  background: #593ccf;
+  border-radius: .12em;
+  transform: rotate(-3deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy h1 span { animation: land .65s cubic-bezier(.22,.8,.3,1) both; }
+  @keyframes land {
+    from { opacity: 0; transform: translateY(.25em) rotate(2deg); }
+    to { opacity: 1; transform: rotate(-3deg); }
+  }
+}
+.description {
+  max-width: 24rem;
+  margin: 1.75rem 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 2.9rem;
+  border-radius: 2rem;
+  padding: 0 1.15rem;
+  font-size: .875rem;
+  font-weight: 600;
+  background: #f7f7f4;
+}
+.actions a:first-child { background: #191a1d; color: white; }
+.actions a:hover { box-shadow: inset 0 0 0 2px #806ae2; }
+@media (max-width: 700px) {
+  .hero { display: flex; flex-direction: column; }
+  .copy { max-width: 100%; padding: 2.5rem 0 1rem; }
+  .copy h1 { font-size: clamp(3.2rem, 12vw, 4.75rem); }
+  .photo {
+    position: relative;
+    inset: auto;
+    order: 1;
+    width: 100%;
+    height: clamp(15rem, 57vw, 21rem);
+    mask-image: linear-gradient(180deg, transparent, #000 23%);
+  }
+}

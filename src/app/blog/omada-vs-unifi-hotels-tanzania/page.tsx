@@ -884,7 +884,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: blogPost.title,
     description: blogPost.excerpt,
-    url: `https://Neuraltale.co.tz/blog/${blogPost.slug}`,
+    url: `/blog/${blogPost.slug}/`,
     siteName: 'Neuraltale Technologies',
     images: [
       {
@@ -908,7 +908,7 @@ export const metadata: Metadata = {
     creator: '@Neuraltaletz',
   },
   alternates: {
-    canonical: `https://Neuraltale.co.tz/blog/${blogPost.slug}`,
+    canonical: `/blog/${blogPost.slug}/`,
   },
   robots: {
     index: true,

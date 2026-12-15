@@ -28,7 +28,7 @@ const CookieConsent = () => {
     analytics: false,
     marketing: false,
     functional: false,
-    timestamp: Date.now(),
+    timestamp: 0,
     version: '1.0'
   })
 

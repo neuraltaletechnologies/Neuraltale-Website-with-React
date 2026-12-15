@@ -71,7 +71,7 @@ export default function ContactForm() {
               )}
               {error && validationErrors.length === 0 && (
                 <p role="alert" className="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-900">
-                  Your message could not be sent. Please try again or email us directly.
+                  Your message could not be sent. Please try again or <a className="underline" href="mailto:juliusntale30@gmail.com">email us directly</a>.
                 </p>
               )}
               <fieldset disabled={isSubmitting} className="grid gap-4 sm:grid-cols-2">

@@ -55,29 +55,7 @@ export default function ServiceQuoteForm({ isOpen, onClose, selectedService = ''
     // Clear any previous errors
     setValidationErrors([])
     
-    // Submit via EmailJS
     await submitForm(formData, 'quote')
-    
-    // Reset form and close modal if successful
-    if (isSuccess) {
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        service: '',
-        budget: '',
-        timeline: '',
-        requirements: '',
-        location: '',
-        employees: undefined
-      })
-      
-      // Close modal after 2 seconds
-      setTimeout(() => {
-        onClose()
-      }, 2000)
-    }
   }
 
   if (!isOpen) return null
@@ -130,7 +108,7 @@ export default function ServiceQuoteForm({ isOpen, onClose, selectedService = ''
               <AlertCircle className="w-6 h-6 text-red-500" />
               <div>
                 <p className="text-red-700 font-semibold">Failed to send quote request</p>
-                <p className="text-red-600 text-sm">{error}</p>
+                <p className="text-red-600 text-sm">{error} <a className="underline" href="mailto:juliusntale30@gmail.com">Email Neuraltale</a></p>
               </div>
             </motion.div>
           )}
@@ -154,7 +132,7 @@ export default function ServiceQuoteForm({ isOpen, onClose, selectedService = ''
             </motion.div>
           )}
 
-          <form onSubmit={onSubmit} className="space-y-6">
+          <form method="post" onSubmit={onSubmit} className="space-y-6">
             {/* Contact Information */}
             <div className="grid md:grid-cols-2 gap-6">
               <div>
@@ -336,7 +314,7 @@ export default function ServiceQuoteForm({ isOpen, onClose, selectedService = ''
             {/* Submit Button */}
             <motion.button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || isSuccess}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="w-full px-8 py-4 bg-corporate-primary text-white font-bold text-lg rounded-full shadow-lg relative overflow-hidden group disabled:opacity-50 disabled:cursor-not-allowed"

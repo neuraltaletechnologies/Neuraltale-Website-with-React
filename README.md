@@ -197,7 +197,8 @@ wrangler pages deploy out --project-name=neuraltale-website
    - Get Service ID
 
 3. **Create Email Template:**
-   - Use variables: `{{from_name}}`, `{{message}}`, `{{email}}`
+   - Set **To Email** to the fixed recipient `juliusntale30@gmail.com` and set **Reply To** to `{{reply_to}}`.
+   - Use the universal template in `src/lib/email-templates-universal.ts` for contact, quote, career, and support fields.
    - Get Template ID
 
 4. **Get Public Key:**
@@ -210,6 +211,7 @@ wrangler pages deploy out --project-name=neuraltale-website
    NEXT_PUBLIC_EMAILJS_SERVICE_ID=service_wtujr1c
    NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
    ```
+   Set the same values in the production build environment and redeploy. Confirm delivery by submitting a test and checking EmailJS Email History and the Gmail inbox.
 
 ---
 

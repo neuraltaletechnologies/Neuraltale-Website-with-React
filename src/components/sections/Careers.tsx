@@ -2,7 +2,9 @@
 
 import { UsersRound } from 'lucide-react'
 import PageIntro from './PageIntro'
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
+import { useEmailForm, validateCareerForm } from '@/hooks/useEmailForm'
+import type { CareerFormData } from '@/lib/emailjs'
 import Link from 'next/link'
 import {
   FaUsers,
@@ -21,7 +23,7 @@ import {
 
 const CareersPage = () => {
   const [selectedDepartment, setSelectedDepartment] = useState('all')
-  const [applicationForm, setApplicationForm] = useState({
+  const [applicationForm, setApplicationForm] = useState<CareerFormData>({
     position: '',
     name: '',
     email: '',
@@ -29,6 +31,8 @@ const CareersPage = () => {
     experience: '',
     coverLetter: ''
   })
+  const { isSubmitting, isSuccess, error, submitForm, resetForm } = useEmailForm()
+  const [validationErrors, setValidationErrors] = useState<string[]>([])
 
   const departments = [
     { id: 'all', name: 'All Positions', count: 12 },
@@ -228,19 +232,11 @@ const CareersPage = () => {
     ? openPositions
     : openPositions.filter(position => position.department === selectedDepartment)
 
-  const handleApplicationSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Handle form submission
-    console.log('Application submitted:', applicationForm)
-    alert('Thank you for your application! We will review it and get back to you within 5 business days.')
-    setApplicationForm({
-      position: '',
-      name: '',
-      email: '',
-      phone: '',
-      experience: '',
-      coverLetter: ''
-    })
+  const handleApplicationSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const errors = validateCareerForm(applicationForm)
+    setValidationErrors(errors)
+    if (errors.length === 0) await submitForm(applicationForm, 'career')
   }
 
   return (
@@ -396,13 +392,22 @@ const CareersPage = () => {
           </div>
 
           <div className="bg-white rounded-3xl shadow-sm border border-corporate-border p-8">
-            <form onSubmit={handleApplicationSubmit} className="space-y-6">
+            <form method="post" onSubmit={handleApplicationSubmit} onChange={resetForm} className="space-y-6">
+              {isSuccess && validationErrors.length === 0 && <p role="status" className="text-corporate-ocean">Application sent.</p>}
+              {validationErrors.length > 0 && <p role="alert" className="text-red-700">{validationErrors.join('. ')}.</p>}
+              {error && validationErrors.length === 0 && (
+                <p role="alert" className="text-red-700">
+                  {error} <a className="underline" href="mailto:juliusntale30@gmail.com">Email Neuraltale</a>
+                </p>
+              )}
+              <fieldset disabled={isSubmitting} className="min-w-0 space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Position Applied For
                   </label>
                   <select
+                    name="position"
                     value={applicationForm.position}
                     onChange={(e) => setApplicationForm({ ...applicationForm, position: e.target.value })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-corporate-accent focus:border-transparent"
@@ -422,6 +427,7 @@ const CareersPage = () => {
                   </label>
                   <input
                     type="text"
+                    name="name"
                     value={applicationForm.name}
                     onChange={(e) => setApplicationForm({ ...applicationForm, name: e.target.value })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-corporate-accent focus:border-transparent"
@@ -437,6 +443,7 @@ const CareersPage = () => {
                   </label>
                   <input
                     type="email"
+                    name="email"
                     value={applicationForm.email}
                     onChange={(e) => setApplicationForm({ ...applicationForm, email: e.target.value })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-corporate-accent focus:border-transparent"
@@ -449,6 +456,7 @@ const CareersPage = () => {
                   </label>
                   <input
                     type="tel"
+                    name="phone"
                     value={applicationForm.phone}
                     onChange={(e) => setApplicationForm({ ...applicationForm, phone: e.target.value })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-corporate-accent focus:border-transparent"
@@ -462,6 +470,7 @@ const CareersPage = () => {
                   Years of Experience
                 </label>
                 <select
+                  name="experience"
                   value={applicationForm.experience}
                   onChange={(e) => setApplicationForm({ ...applicationForm, experience: e.target.value })}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-corporate-accent focus:border-transparent"
@@ -481,6 +490,7 @@ const CareersPage = () => {
                   Cover Letter / Why do you want to join NeuralTale?
                 </label>
                 <textarea
+                  name="coverLetter"
                   value={applicationForm.coverLetter}
                   onChange={(e) => setApplicationForm({ ...applicationForm, coverLetter: e.target.value })}
                   rows={6}
@@ -493,15 +503,17 @@ const CareersPage = () => {
               <div className="text-center">
                 <button
                   type="submit"
+                  disabled={isSuccess}
                   className="bg-corporate-primary text-white px-8 py-4 rounded-lg hover:bg-[#001a3a] transition-colors duration-300 flex items-center space-x-2 mx-auto"
                 >
-                  <span>Submit Application</span>
+                  <span>{isSubmitting ? 'Sending…' : 'Submit Application'}</span>
                   <FaArrowRight className="w-4 h-4" />
                 </button>
                 <p className="text-sm text-gray-500 mt-3">
                   We'll review your application and get back to you within 5 business days.
                 </p>
               </div>
+              </fieldset>
             </form>
           </div>
         </div>

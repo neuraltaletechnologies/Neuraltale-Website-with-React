@@ -2,7 +2,7 @@ import emailjs from '@emailjs/browser'
 
 // EmailJS configuration - Using environment variables for security
 export const EMAILJS_CONFIG = {
-  serviceId: 'service_wtujr1c',
+  serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'service_wtujr1c',
   publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || '', // Will be loaded from .env.local
   templateId: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || '', // Will be loaded from .env.local
 }
@@ -11,9 +11,8 @@ export const EMAILJS_CONFIG = {
 export const initEmailJS = () => {
   const publicKey = EMAILJS_CONFIG.publicKey
   
-  if (!publicKey) {
-    console.error('EmailJS Public Key not found. Please check your .env.local file.')
-    throw new Error('EmailJS configuration missing. Please add NEXT_PUBLIC_EMAILJS_PUBLIC_KEY to .env.local')
+  if (!publicKey || !EMAILJS_CONFIG.templateId) {
+    throw new Error('EmailJS public key or template ID is missing')
   }
   
   emailjs.init(publicKey)
@@ -53,8 +52,8 @@ export interface CareerFormData {
   phone: string
   position: string
   experience: string
-  education: string
-  skills: string
+  education?: string
+  skills?: string
   portfolio?: string
   coverLetter: string
 }
@@ -145,8 +144,8 @@ export const sendCareerEmail = async (data: CareerFormData): Promise<boolean> =>
       applicant_phone: data.phone,
       position_applied: data.position,
       experience_years: data.experience,
-      education: data.education,
-      key_skills: data.skills,
+      education: data.education || 'Not provided',
+      key_skills: data.skills || 'Not provided',
       portfolio_link: data.portfolio || 'Not provided',
       cover_letter: data.coverLetter,
       to_email: 'juliusntale30@gmail.com',

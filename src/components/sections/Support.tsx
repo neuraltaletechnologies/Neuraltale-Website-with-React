@@ -2,7 +2,9 @@
 
 import { Headphones } from 'lucide-react'
 import PageIntro from './PageIntro'
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
+import { useEmailForm, validateSupportForm } from '@/hooks/useEmailForm'
+import type { SupportFormData } from '@/lib/emailjs'
 import Link from 'next/link'
 import {
   FaPhone,
@@ -22,15 +24,17 @@ const SupportPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null)
-  const [ticketForm, setTicketForm] = useState({
+  const [ticketForm, setTicketForm] = useState<SupportFormData>({
     name: '',
     email: '',
     company: '',
-    priority: 'medium',
+    priority: 'Medium',
     category: '',
     subject: '',
     description: ''
   })
+  const { isSubmitting, isSuccess, error, submitForm, resetForm } = useEmailForm()
+  const [validationErrors, setValidationErrors] = useState<string[]>([])
 
   const supportCategories = [
     { id: 'all', name: 'All Topics', count: 24 },
@@ -147,19 +151,11 @@ const SupportPage = () => {
     faq.answer.toLowerCase().includes(searchQuery.toLowerCase())
   )
 
-  const handleTicketSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    console.log('Support ticket submitted:', ticketForm)
-    alert('Support ticket submitted successfully! We will respond within 2 hours.')
-    setTicketForm({
-      name: '',
-      email: '',
-      company: '',
-      priority: 'medium',
-      category: '',
-      subject: '',
-      description: ''
-    })
+  const handleTicketSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const errors = validateSupportForm(ticketForm)
+    setValidationErrors(errors)
+    if (errors.length === 0) await submitForm(ticketForm, 'support')
   }
 
   return (
@@ -343,7 +339,15 @@ const SupportPage = () => {
           </div>
 
           <div className="bg-corporate-paper rounded-2xl p-8">
-            <form onSubmit={handleTicketSubmit} className="space-y-6">
+            <form method="post" onSubmit={handleTicketSubmit} onChange={resetForm} className="space-y-6">
+              {isSuccess && validationErrors.length === 0 && <p role="status" className="text-corporate-ocean">Support request sent.</p>}
+              {validationErrors.length > 0 && <p role="alert" className="text-red-700">{validationErrors.join('. ')}.</p>}
+              {error && validationErrors.length === 0 && (
+                <p role="alert" className="text-red-700">
+                  {error} <a className="underline" href="mailto:juliusntale30@gmail.com">Email Neuraltale</a>
+                </p>
+              )}
+              <fieldset disabled={isSubmitting} className="min-w-0 space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -351,6 +355,7 @@ const SupportPage = () => {
                   </label>
                   <input
                     type="text"
+                    name="name"
                     value={ticketForm.name}
                     onChange={(e) => setTicketForm({ ...ticketForm, name: e.target.value })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
@@ -363,6 +368,7 @@ const SupportPage = () => {
                   </label>
                   <input
                     type="email"
+                    name="email"
                     value={ticketForm.email}
                     onChange={(e) => setTicketForm({ ...ticketForm, email: e.target.value })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
@@ -378,6 +384,7 @@ const SupportPage = () => {
                   </label>
                   <input
                     type="text"
+                    name="company"
                     value={ticketForm.company}
                     onChange={(e) => setTicketForm({ ...ticketForm, company: e.target.value })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
@@ -388,15 +395,16 @@ const SupportPage = () => {
                     Priority Level *
                   </label>
                   <select
+                    name="priority"
                     value={ticketForm.priority}
-                    onChange={(e) => setTicketForm({ ...ticketForm, priority: e.target.value })}
+                    onChange={(e) => setTicketForm({ ...ticketForm, priority: e.target.value as SupportFormData['priority'] })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
                     required
                   >
-                    <option value="low">Low - General Question</option>
-                    <option value="medium">Medium - Minor Issue</option>
-                    <option value="high">High - Service Disruption</option>
-                    <option value="critical">Critical - System Down</option>
+                    <option value="Low">Low - General Question</option>
+                    <option value="Medium">Medium - Minor Issue</option>
+                    <option value="High">High - Service Disruption</option>
+                    <option value="Critical">Critical - System Down</option>
                   </select>
                 </div>
               </div>
@@ -406,6 +414,7 @@ const SupportPage = () => {
                   Issue Category *
                 </label>
                 <select
+                  name="category"
                   value={ticketForm.category}
                   onChange={(e) => setTicketForm({ ...ticketForm, category: e.target.value })}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
@@ -427,6 +436,7 @@ const SupportPage = () => {
                 </label>
                 <input
                   type="text"
+                  name="subject"
                   value={ticketForm.subject}
                   onChange={(e) => setTicketForm({ ...ticketForm, subject: e.target.value })}
                   placeholder="Brief description of your issue"
@@ -440,6 +450,7 @@ const SupportPage = () => {
                   Detailed Description *
                 </label>
                 <textarea
+                  name="description"
                   value={ticketForm.description}
                   onChange={(e) => setTicketForm({ ...ticketForm, description: e.target.value })}
                   rows={6}
@@ -467,12 +478,14 @@ const SupportPage = () => {
               <div className="text-center">
                 <button
                   type="submit"
+                  disabled={isSuccess}
                   className="bg-corporate-primary text-white px-8 py-4 rounded-lg hover:bg-teal-700 transition-colors duration-300 flex items-center space-x-2 mx-auto"
                 >
                   <FaTicketAlt className="w-5 h-5" />
-                  <span>Submit Support Ticket</span>
+                  <span>{isSubmitting ? 'Sending…' : 'Submit Support Ticket'}</span>
                 </button>
               </div>
+              </fieldset>
             </form>
           </div>
         </div>

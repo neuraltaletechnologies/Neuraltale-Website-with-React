@@ -1,14 +1,18 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { initEmailJS, sendContactEmail, sendQuoteEmail, sendCareerEmail, sendSupportEmail } from '@/lib/emailjs'
 import type { ContactFormData, QuoteFormData, CareerFormData, SupportFormData } from '@/lib/emailjs'
 
-export type FormType = 'contact' | 'quote' | 'career' | 'support'
+type FormSubmission =
+  | [ContactFormData, 'contact']
+  | [QuoteFormData, 'quote']
+  | [CareerFormData, 'career']
+  | [SupportFormData, 'support']
 
 interface UseEmailFormReturn {
   isSubmitting: boolean
   isSuccess: boolean
   error: string | null
-  submitForm: (data: any, formType: FormType) => Promise<void>
+  submitForm: (...submission: FormSubmission) => Promise<boolean>
   resetForm: () => void
 }
 
@@ -17,7 +21,11 @@ export const useEmailForm = (): UseEmailFormReturn => {
   const [isSuccess, setIsSuccess] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const submitForm = async (data: any, formType: FormType): Promise<void> => {
+  const sending = useRef(false)
+
+  const submitForm = async (...[data, formType]: FormSubmission): Promise<boolean> => {
+    if (sending.current) return false
+    sending.current = true
     setIsSubmitting(true)
     setError(null)
     setIsSuccess(false)
@@ -28,34 +36,30 @@ export const useEmailForm = (): UseEmailFormReturn => {
 
       switch (formType) {
         case 'contact':
-          success = await sendContactEmail(data as ContactFormData)
+          success = await sendContactEmail(data)
           break
         case 'quote':
-          success = await sendQuoteEmail(data as QuoteFormData)
+          success = await sendQuoteEmail(data)
           break
         case 'career':
-          success = await sendCareerEmail(data as CareerFormData)
+          success = await sendCareerEmail(data)
           break
         case 'support':
-          success = await sendSupportEmail(data as SupportFormData)
+          success = await sendSupportEmail(data)
           break
         default:
           throw new Error('Invalid form type')
       }
 
-      if (success) {
-        setIsSuccess(true)
-      } else {
-        throw new Error('Failed to send email')
-      }
+      if (!success) throw new Error('EmailJS did not accept the submission')
+      setIsSuccess(true)
+      return true
     } catch (err) {
       console.error('Email submission error:', err)
-      setError(
-        err instanceof Error 
-          ? err.message 
-          : 'Failed to send message. Please try again or contact us directly.'
-      )
+      setError('We couldn’t send your submission. Please try again or email us directly.')
+      return false
     } finally {
+      sending.current = false
       setIsSubmitting(false)
     }
   }
@@ -136,8 +140,6 @@ export const validateCareerForm = (data: CareerFormData): string[] => {
   if (!data.phone?.trim()) errors.push('Phone is required')
   if (!data.position?.trim()) errors.push('Position is required')
   if (!data.experience?.trim()) errors.push('Experience is required')
-  if (!data.education?.trim()) errors.push('Education is required')
-  if (!data.skills?.trim()) errors.push('Skills are required')
   if (!data.coverLetter?.trim()) errors.push('Cover letter is required')
 
   // Email validation

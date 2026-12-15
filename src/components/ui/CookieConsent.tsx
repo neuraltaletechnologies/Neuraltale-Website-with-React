@@ -1,6 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
-import { X, Cookie, Shield, BarChart3, Target, AlertTriangle } from 'lucide-react'
+import { X, Cookie, Shield, BarChart3, Target } from 'lucide-react'
 import { SecureCookieManager, SecureAnalytics } from '@/lib/secure-cookies'
 
 // Extend Window interface for gtag
@@ -116,71 +116,17 @@ const CookieConsent = () => {
 
   return (
     <>
-      {/* Cookie Banner - Compact & Friendly */}
-      <div className="fixed bottom-4 right-4 max-w-sm bg-white rounded-xl shadow-lg border border-gray-200 p-4 z-50 animate-in slide-in-from-bottom-2 duration-300">
-        {/* Warning for disabled cookies - Compact */}
-        {!cookiesEnabled && (
-          <div className="mb-3 p-2 bg-amber-50 border border-amber-200 rounded-lg">
-            <p className="text-amber-700 text-xs flex items-center gap-1">
-              <AlertTriangle size={14} />
-              Cookies disabled in browser
-            </p>
-          </div>
-        )}
-        
-        <div className="space-y-3">
-          {/* Header */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-amber-100 rounded-full flex items-center justify-center">
-                <Cookie className="text-amber-500" size={16} />
-              </div>
-              <h3 className="font-medium text-gray-900 text-sm">
-                Cookie Settings
-              </h3>
-            </div>
-            <button
-              onClick={acceptEssential}
-              className="text-gray-400 hover:text-gray-600 p-1"
-              aria-label="Close cookie notice"
-              title="Close (Essential only)"
-            >
-              <X size={16} />
-            </button>
-          </div>
-          
-          {/* Friendly Message */}
-          <p className="text-gray-600 text-xs leading-relaxed">
-            We use cookies to make your experience better. Essential cookies keep the site working, 
-            while analytics help us improve our services for you! 😊
-          </p>
-          
-          {/* Action Buttons */}
-          <div className="space-y-2">
-            <button
-              onClick={acceptAll}
-              className="w-full bg-corporate-primary text-white py-2 px-3 rounded-lg text-sm font-medium hover:bg-corporate-accent transition-all duration-200 transform hover:scale-[1.02]"
-            >
-              ✨ Accept All
-            </button>
-            
-            <div className="flex gap-2">
-              <button
-                onClick={acceptEssential}
-                className="flex-1 bg-gray-100 text-gray-700 py-2 px-3 rounded-lg text-xs hover:bg-gray-200 transition-colors"
-              >
-                Essential Only
-              </button>
-              <button
-                onClick={() => setShowDetails(true)}
-                className="flex-1 border border-gray-300 text-gray-700 py-2 px-3 rounded-lg text-xs hover:bg-gray-50 transition-colors"
-              >
-                Customize
-              </button>
-            </div>
-          </div>
+      <aside className="cookie-notice" aria-label="Cookie settings">
+        <Cookie size={21} className="shrink-0 text-corporate-ocean" aria-hidden="true" />
+        <p>
+          {cookiesEnabled ? 'We use cookies to run this site and measure visits.' : 'Cookies are disabled in your browser.'}
+          {' '}<button className="underline underline-offset-2" onClick={() => setShowDetails(true)}>Customize</button>
+        </p>
+        <div className="flex shrink-0 gap-2">
+          <button className="rounded-full bg-corporate-paper px-4 py-2" onClick={acceptEssential}>Essential only</button>
+          <button className="rounded-full bg-corporate-primary px-4 py-2 text-white" onClick={acceptAll}>Accept all</button>
         </div>
-      </div>
+      </aside>
 
       {/* Detailed Settings Modal - More Friendly */}
       {showDetails && (

@@ -1,25 +1,21 @@
 'use client'
 
+import { Headphones } from 'lucide-react'
+import PageIntro from './PageIntro'
 import { useState } from 'react'
 import Link from 'next/link'
 import {
-  FaHeadset,
-  FaClock,
   FaPhone,
   FaEnvelope,
   FaWhatsapp,
   FaSearch,
   FaBook,
-  FaVideo,
-  FaDownload,
   FaTicketAlt,
   FaChevronDown,
   FaChevronUp,
   FaExclamationTriangle,
-  FaCheckCircle,
   FaInfoCircle,
-  FaArrowRight,
-  FaShieldAlt
+  FaArrowRight
 } from 'react-icons/fa'
 
 const SupportPage = () => {
@@ -136,34 +132,10 @@ const SupportPage = () => {
   ]
 
   const knowledgeBase = [
-    {
-      icon: FaBook,
-      title: 'User Guides',
-      description: 'Step-by-step guides for all our solutions',
-      count: '50+ Guides',
-      link: '/knowledge-base/guides'
-    },
-    {
-      icon: FaVideo,
-      title: 'Video Tutorials',
-      description: 'Watch and learn with video tutorials',
-      count: '25+ Videos',
-      link: '/knowledge-base/videos'
-    },
-    {
-      icon: FaDownload,
-      title: 'Downloads',
-      description: 'Software, drivers, and documentation',
-      count: '100+ Files',
-      link: '/knowledge-base/downloads'
-    },
-    {
-      icon: FaShieldAlt,
-      title: 'Security Best Practices',
-      description: 'Keep your systems secure with our guides',
-      count: '15+ Articles',
-      link: '/knowledge-base/security'
-    }
+    { title: 'Business Wi-Fi', description: 'Compare Omada and UniFi for your hotel.', link: '/blog/omada-vs-unifi-hotels-tanzania' },
+    { title: 'Network equipment', description: 'Questions to ask before choosing equipment.', link: '/blog/sme-networking-questions-before-buying' },
+    { title: 'M-Pesa vouchers', description: 'Set up a Wi-Fi hotspot with mobile payments.', link: '/blog/captive-portal-mpesa-vouchers-guide' },
+    { title: 'Website domains', description: 'Choose the right domain for your business.', link: '/blog/domain-types-guide-tanzania' },
   ]
 
   const filteredFaqs = selectedCategory === 'all'
@@ -192,43 +164,18 @@ const SupportPage = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="relative py-20 bg-[#002855] text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[#002855]/20" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Expert Support When You Need It
-            </h1>
-            <p className="text-xl md:text-2xl text-teal-100 max-w-4xl mx-auto mb-8">
-              Get help from our technical experts 24/7. From quick fixes to complex
-              troubleshooting, we're here to keep your technology running smoothly.
-            </p>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-              {[
-                { label: 'Support Channels', value: '4+', icon: FaHeadset },
-                { label: 'Response Time', value: '< 2hrs', icon: FaClock },
-                { label: 'Satisfaction Rate', value: '98%', icon: FaCheckCircle },
-                { label: 'Knowledge Base', value: '200+', icon: FaBook }
-              ].map((stat, index) => (
-                <div key={index} className="text-center">
-                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mx-auto mb-2">
-                    <stat.icon className="w-6 h-6 text-teal-300" />
-                  </div>
-                  <div className="text-2xl font-bold">{stat.value}</div>
-                  <div className="text-sm text-teal-200">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageIntro
+        title="Technical"
+        highlight="support"
+        description="Choose a support channel, browse common questions or submit a ticket to our team."
+        icon={Headphones}
+      />
 
       {/* Support Channels */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-corporate-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Multiple Ways to Get Support
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -246,15 +193,15 @@ const SupportPage = () => {
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">{channel.title}</h3>
                 <p className="text-gray-600 mb-4">{channel.description}</p>
                 <div className="space-y-2 text-sm">
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between gap-2 break-all">
                     <span className="text-gray-500">Contact:</span>
                     <span className="font-medium text-gray-900">{channel.contact}</span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between gap-2 break-all">
                     <span className="text-gray-500">Available:</span>
                     <span className="font-medium text-gray-900">{channel.availability}</span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between gap-2 break-all">
                     <span className="text-gray-500">Response:</span>
                     <span className="font-medium text-teal-600">{channel.responseTime}</span>
                   </div>
@@ -273,12 +220,11 @@ const SupportPage = () => {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Self-Service Knowledge Base
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Find answers instantly with our comprehensive knowledge base, tutorials,
-              and documentation.
+              Read practical guides from our team.
             </p>
           </div>
 
@@ -287,16 +233,16 @@ const SupportPage = () => {
               <Link
                 key={index}
                 href={resource.link}
-                className="bg-gray-50 rounded-lg p-6 hover:bg-gray-100 transition-colors duration-300 block"
+                className="bg-corporate-paper rounded-lg p-6 hover:bg-gray-100 transition-colors duration-300 block"
               >
-                <div className="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mb-4">
-                  <resource.icon className="w-6 h-6 text-amber-500" />
+                <div className="w-12 h-12 bg-corporate-mist rounded-lg flex items-center justify-center mb-4">
+                  <FaBook className="w-6 h-6 text-corporate-ocean" />
                 </div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">{resource.title}</h3>
                 <p className="text-gray-600 mb-3">{resource.description}</p>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-amber-500">{resource.count}</span>
-                  <FaArrowRight className="w-4 h-4 text-amber-500" />
+                  <span className="text-sm font-medium text-corporate-ocean">Read guide</span>
+                  <FaArrowRight className="w-4 h-4 text-corporate-ocean" />
                 </div>
               </Link>
             ))}
@@ -305,10 +251,10 @@ const SupportPage = () => {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-corporate-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Frequently Asked Questions
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -337,7 +283,7 @@ const SupportPage = () => {
                   key={category.id}
                   onClick={() => setSelectedCategory(category.id)}
                   className={`px-4 py-2 rounded-lg border transition-all duration-300 ${selectedCategory === category.id
-                      ? 'bg-teal-600 text-white border-teal-600'
+                      ? 'bg-corporate-primary text-white border-teal-600'
                       : 'bg-white text-gray-700 border-gray-300 hover:border-teal-300 hover:text-teal-600'
                     }`}
                 >
@@ -353,7 +299,7 @@ const SupportPage = () => {
               <div key={faq.id} className="bg-white rounded-lg border border-gray-200">
                 <button
                   onClick={() => setExpandedFaq(expandedFaq === faq.id ? null : faq.id)}
-                  className="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-300"
+                  className="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-corporate-paper transition-colors duration-300"
                 >
                   <h3 className="font-semibold text-gray-900 pr-4">{faq.question}</h3>
                   {expandedFaq === faq.id ? (
@@ -387,7 +333,7 @@ const SupportPage = () => {
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Submit a Support Ticket
             </h2>
             <p className="text-lg text-gray-600">
@@ -396,7 +342,7 @@ const SupportPage = () => {
             </p>
           </div>
 
-          <div className="bg-gray-50 rounded-2xl p-8">
+          <div className="bg-corporate-paper rounded-2xl p-8">
             <form onSubmit={handleTicketSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
@@ -521,7 +467,7 @@ const SupportPage = () => {
               <div className="text-center">
                 <button
                   type="submit"
-                  className="bg-teal-600 text-white px-8 py-4 rounded-lg hover:bg-teal-700 transition-colors duration-300 flex items-center space-x-2 mx-auto"
+                  className="bg-corporate-primary text-white px-8 py-4 rounded-lg hover:bg-teal-700 transition-colors duration-300 flex items-center space-x-2 mx-auto"
                 >
                   <FaTicketAlt className="w-5 h-5" />
                   <span>Submit Support Ticket</span>
@@ -555,7 +501,7 @@ const SupportPage = () => {
               href="https://wa.me/255987654321"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-teal-600 text-white px-8 py-4 rounded-lg hover:bg-teal-700 transition-colors duration-300 flex items-center justify-center space-x-2"
+              className="bg-corporate-primary text-white px-8 py-4 rounded-lg hover:bg-teal-700 transition-colors duration-300 flex items-center justify-center space-x-2"
             >
               <FaWhatsapp className="w-5 h-5" />
               <span>WhatsApp Emergency</span>

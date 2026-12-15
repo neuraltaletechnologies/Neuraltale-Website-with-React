@@ -1,48 +1,34 @@
 'use client'
 
+import PageIntro from './PageIntro'
 import { motion } from 'framer-motion'
 import { MapPin, Navigation, Clock, Phone } from 'lucide-react'
 
 export default function LocationMap() {
   return (
-    <section className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-4xl md:text-6xl font-bold mb-6">
-            <span className="text-[#002855]">
-              Visit Our Office
-            </span>
-          </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Located in the heart of Dar es Salaam, our office is easily accessible and ready to welcome you.
-          </p>
-        </motion.div>
+    <section className="bg-corporate-paper">
+      <PageIntro title="Visit our" highlight="office" description="Find our Dar es Salaam office, check opening hours or call ahead to plan your visit." icon={MapPin} />
+      <div className="site-container py-16">
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           {/* Office Information */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="space-y-8"
+            className="min-w-0 break-words"
           >
-            <div className="bg-white rounded-2xl p-8 shadow-xl border border-gray-100">
+            <div className="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-gray-100">
               <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-                <MapPin className="w-6 h-6 text-amber-500 mr-3" />
+                <MapPin className="w-6 h-6 text-corporate-ocean mr-3" />
                 Office Location
               </h3>
               
               <div className="space-y-6">
                 <div className="flex items-start space-x-4">
-                  <div className="p-3 rounded-lg bg-amber-100">
-                    <MapPin className="w-5 h-5 text-amber-500" />
+                  <div className="p-3 rounded-lg bg-corporate-mist">
+                    <MapPin className="w-5 h-5 text-corporate-ocean" />
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900">Address</h4>
@@ -81,8 +67,8 @@ export default function LocationMap() {
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="p-3 rounded-lg bg-amber-100">
-                    <Navigation className="w-5 h-5 text-amber-600" />
+                  <div className="p-3 rounded-lg bg-corporate-mist">
+                    <Navigation className="w-5 h-5 text-corporate-primary" />
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900">Getting Here</h4>
@@ -100,7 +86,7 @@ export default function LocationMap() {
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full mt-8 bg-amber-500 text-white px-6 py-4 rounded-xl font-semibold flex items-center justify-center space-x-2 hover:shadow-lg transition-all duration-300"
+                className="w-full mt-8 bg-corporate-primary text-white px-6 py-4 rounded-xl font-semibold flex items-center justify-center space-x-2 hover:shadow-lg transition-all duration-300"
               >
                 <Navigation className="w-5 h-5" />
                 <span>Get Directions</span>
@@ -110,13 +96,13 @@ export default function LocationMap() {
 
           {/* Google Maps Embed */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.4 }}
             className="relative"
           >
-            <div className="bg-white rounded-2xl p-4 shadow-xl border border-gray-100">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <div className="relative w-full h-96 rounded-xl overflow-hidden">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d505753.23108748734!2d39.26395814999999!3d-6.7923!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185c4b3e2d6b1ee3%3A0x7e7e7e7e7e7e7e7e!2sDar%20es%20Salaam%2C%20Tanzania!5e0!3m2!1sen!2sus!4v1635789012345!5m2!1sen!2sus"
@@ -130,7 +116,7 @@ export default function LocationMap() {
                 />
                 
                 {/* Custom overlay for interactivity */}
-                <div className="absolute inset-0 bg-[#002855]/5 pointer-events-none rounded-lg" />
+                <div className="absolute inset-0 bg-corporate-primary/5 pointer-events-none rounded-lg" />
               </div>
               
               <div className="mt-4 text-center">

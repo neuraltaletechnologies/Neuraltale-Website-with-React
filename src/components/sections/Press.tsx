@@ -1,42 +1,35 @@
 'use client'
 
+import Image from 'next/image'
+import { Newspaper } from 'lucide-react'
+import PageIntro from './PageIntro'
 import { useState } from 'react'
-import Link from 'next/link'
 import {
   FaDownload,
-  FaImage,
-  FaFileAlt,
-  FaUser,
-  FaNewspaper,
-  FaCamera,
-  FaPalette,
   FaEnvelope,
   FaPhone,
   FaLinkedin,
-  FaTwitter,
-  FaExternalLinkAlt
+  FaTwitter
 } from 'react-icons/fa'
 
 const Press = () => {
   const [selectedCategory, setSelectedCategory] = useState('all')
 
   const mediaCategories = [
-    { id: 'all', name: 'All Resources', count: 15 },
-    { id: 'logos', name: 'Logos', count: 6 },
-    { id: 'photos', name: 'Photos', count: 5 },
-    { id: 'documents', name: 'Documents', count: 4 }
+    { id: 'all', name: 'All Resources', count: 8 },
+    { id: 'logos', name: 'Logos', count: 3 },
+    { id: 'photos', name: 'Photos', count: 3 },
+    { id: 'documents', name: 'Documents', count: 2 }
   ]
 
   const mediaResources = [
     {
       id: 1,
       category: 'logos',
-      title: 'Neuraltale Logo - Primary',
-      description: 'Main logo in high resolution PNG and SVG formats',
-      format: 'PNG, SVG',
-      size: '2.5 MB',
-      downloadUrl: '/media/logo-primary.zip',
-      preview: '/media/logo-primary-preview.png'
+      title: 'Neuraltale logo',
+      description: 'Scalable logo for print and web use',
+      format: 'SVG',
+      downloadUrl: '/logo.svg',
     },
     {
       id: 2,
@@ -44,19 +37,14 @@ const Press = () => {
       title: 'Neuraltale Logo - White Version',
       description: 'Logo for dark backgrounds in various formats',
       format: 'PNG, SVG',
-      size: '2.1 MB',
-      downloadUrl: '/media/logo-white.zip',
-      preview: '/media/logo-white-preview.png'
     },
     {
       id: 3,
       category: 'logos',
-      title: 'Neuraltale Logo - Icon Only',
-      description: 'Icon version without text for social media',
-      format: 'PNG, SVG',
-      size: '1.8 MB',
-      downloadUrl: '/media/logo-icon.zip',
-      preview: '/media/logo-icon-preview.png'
+      title: 'Neuraltale icon',
+      description: 'Logo for social media and digital publications',
+      format: 'PNG',
+      downloadUrl: '/logo.png',
     },
     {
       id: 4,
@@ -64,9 +52,6 @@ const Press = () => {
       title: 'Office Photos',
       description: 'Professional photos of our Dar es Salaam office',
       format: 'JPG',
-      size: '15 MB',
-      downloadUrl: '/media/office-photos.zip',
-      preview: '/media/office-preview.jpg'
     },
     {
       id: 5,
@@ -74,9 +59,6 @@ const Press = () => {
       title: 'Founder Photos',
       description: 'Professional headshots of Julius Ntale, Founder & CEO',
       format: 'JPG',
-      size: '8 MB',
-      downloadUrl: '/media/founder-photos.zip',
-      preview: '/media/founder-preview.jpg'
     },
     {
       id: 6,
@@ -84,9 +66,6 @@ const Press = () => {
       title: 'Team Photos',
       description: 'Group photos and individual team member photos',
       format: 'JPG',
-      size: '12 MB',
-      downloadUrl: '/media/team-photos.zip',
-      preview: '/media/team-preview.jpg'
     },
     {
       id: 7,
@@ -94,9 +73,6 @@ const Press = () => {
       title: 'Company Fact Sheet',
       description: 'Key facts, statistics, and company information',
       format: 'PDF',
-      size: '500 KB',
-      downloadUrl: '/media/fact-sheet.pdf',
-      preview: '/media/fact-sheet-preview.png'
     },
     {
       id: 8,
@@ -104,9 +80,6 @@ const Press = () => {
       title: 'Brand Guidelines',
       description: 'Complete brand usage guidelines and style guide',
       format: 'PDF',
-      size: '3.2 MB',
-      downloadUrl: '/media/brand-guidelines.pdf',
-      preview: '/media/brand-guidelines-preview.png'
     }
   ]
 
@@ -116,21 +89,18 @@ const Press = () => {
       title: 'Neuraltale Expands Wi-Fi Infrastructure Services Across Tanzania',
       date: '2025-01-10',
       excerpt: 'Leading IT equipment supplier announces expansion of enterprise Wi-Fi services with focus on hospitality and education sectors.',
-      downloadUrl: '/press/press-release-1.pdf'
     },
     {
       id: 2,
       title: 'M-Pesa Integration Platform Launches for Small Businesses',
       date: '2024-12-15',
       excerpt: 'Neuraltale unveils comprehensive M-Pesa integration solution enabling small businesses to accept digital payments seamlessly.',
-      downloadUrl: '/press/press-release-2.pdf'
     },
     {
       id: 3,
       title: 'Partnership with TP-Link Strengthens Network Equipment Supply Chain',
       date: '2024-11-20',
       excerpt: 'Strategic partnership with TP-Link enhances Neuraltale\'s ability to deliver enterprise-grade networking solutions in East Africa.',
-      downloadUrl: '/press/press-release-3.pdf'
     }
   ]
 
@@ -158,43 +128,20 @@ const Press = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="relative py-20 bg-[#002855] text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[#002855]/20" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Press & Media Kit
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-100 max-w-4xl mx-auto mb-8">
-              Media resources, company information, and press materials for journalists,
-              partners, and media professionals covering Neuraltale.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="/media/neuraltale-complete-media-kit.zip"
-                className="px-8 py-4 bg-white text-amber-500 font-bold rounded-lg hover:bg-gray-100 transition-colors duration-300 flex items-center justify-center space-x-2"
-              >
-                <FaDownload className="w-5 h-5" />
-                <span>Download Complete Media Kit</span>
-              </a>
-              <Link
-                href="#contact"
-                className="px-8 py-4 border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-amber-500 transition-colors duration-300"
-              >
-                Media Inquiries
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageIntro
+        title="Press and"
+        highlight="media"
+        description="Find Neuraltale news, company information and resources for journalists and partners."
+        icon={Newspaper}
+        action={{ href: "#contact", label: "Media inquiries" }}
+      />
 
       {/* Company Overview */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-corporate-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-6">
                 About Neuraltale
               </h2>
               <p className="text-lg text-gray-600 mb-6">
@@ -211,34 +158,13 @@ const Press = () => {
                   { label: 'Projects Completed', value: '1,000+' }
                 ].map((stat, index) => (
                   <div key={index} className="text-center">
-                    <div className="text-2xl font-bold text-amber-500">{stat.value}</div>
+                    <div className="text-2xl font-bold text-corporate-ocean">{stat.value}</div>
                     <div className="text-sm text-gray-600">{stat.label}</div>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              <img
-                src="/media/office-main.jpg"
-                alt="Neuraltale Office"
-                className="w-full h-40 object-cover rounded-lg"
-              />
-              <img
-                src="/media/team-work.jpg"
-                alt="Team at Work"
-                className="w-full h-40 object-cover rounded-lg"
-              />
-              <img
-                src="/media/server-room.jpg"
-                alt="Server Room"
-                className="w-full h-40 object-cover rounded-lg"
-              />
-              <img
-                src="/media/client-meeting.jpg"
-                alt="Client Meeting"
-                className="w-full h-40 object-cover rounded-lg"
-              />
-            </div>
+            <Image src="/enterprise-it.webp" width={1120} height={1120} alt="IT specialists working in a networking room" className="aspect-[5/4] w-full rounded-3xl object-cover" />
           </div>
         </div>
       </section>
@@ -247,7 +173,7 @@ const Press = () => {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Leadership
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -256,18 +182,14 @@ const Press = () => {
           </div>
 
           <div className="max-w-4xl mx-auto">
-            <div className="bg-gray-50 rounded-2xl p-8 lg:p-12">
+            <div className="bg-corporate-paper rounded-2xl p-8 lg:p-12">
               <div className="grid lg:grid-cols-3 gap-8 items-center">
                 <div className="lg:col-span-1">
-                  <img
-                    src="/media/julius-ntale-founder.jpg"
-                    alt="Julius Ntale, Founder & CEO"
-                    className="w-full aspect-square object-cover rounded-xl"
-                  />
+                  <div aria-hidden="true" className="grid aspect-square max-w-40 place-items-center rounded-full bg-corporate-mist text-5xl font-semibold text-corporate-ocean">JN</div>
                 </div>
                 <div className="lg:col-span-2">
                   <h3 className="text-2xl font-bold text-gray-900 mb-2">Julius Peter Ntale</h3>
-                  <p className="text-lg text-amber-500 mb-4">Founder & Chief Executive Officer</p>
+                  <p className="text-lg text-corporate-ocean mb-4">Founder & Chief Executive Officer</p>
 
                   <p className="text-gray-600 mb-4">
                     Julius is a technology entrepreneur and software engineer with over 8 years of experience
@@ -278,13 +200,13 @@ const Press = () => {
                   <p className="text-gray-600 mb-6">
                     Under his leadership, Neuraltale has grown from a startup to Tanzania's leading IT equipment
                     supplier, serving over 500 businesses across multiple sectors. Julius holds a degree in
-                    Software Enginering  and is passionate about leveraging technology to solve real-world problems.
+                    Software Engineering and is passionate about leveraging technology to solve real-world problems.
                   </p>
 
                   <div className="flex space-x-4">
                     <a
                       href="https://linkedin.com/in/juliusntale"
-                      className="text-amber-500 hover:text-amber-600"
+                      className="text-corporate-ocean hover:text-corporate-primary"
                       target="_blank"
                       rel="noopener noreferrer"
                       title="Julius Ntale on LinkedIn"
@@ -294,7 +216,7 @@ const Press = () => {
                     </a>
                     <a
                       href="https://twitter.com/juliusntale"
-                      className="text-amber-400 hover:text-amber-500"
+                      className="text-corporate-accent hover:text-corporate-ocean"
                       target="_blank"
                       rel="noopener noreferrer"
                       title="Julius Ntale on Twitter"
@@ -319,14 +241,14 @@ const Press = () => {
       </section>
 
       {/* Media Resources */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-corporate-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Media Resources
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Download high-quality logos, photos, and brand materials for your publication.
+              Download our logo or request photos and documents from the media team.
             </p>
           </div>
 
@@ -337,8 +259,8 @@ const Press = () => {
                 key={category.id}
                 onClick={() => setSelectedCategory(category.id)}
                 className={`px-6 py-3 rounded-lg border-2 transition-all duration-300 ${selectedCategory === category.id
-                    ? 'bg-amber-500 text-white border-amber-500'
-                    : 'bg-white text-gray-700 border-gray-300 hover:border-amber-300 hover:text-amber-500'
+                    ? 'bg-corporate-primary text-white border-corporate-primary'
+                    : 'bg-white text-gray-700 border-gray-300 hover:border-corporate-accent hover:text-corporate-ocean'
                   }`}
               >
                 {category.name} ({category.count})
@@ -349,29 +271,19 @@ const Press = () => {
           {/* Resources Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredResources.map((resource) => (
-              <div key={resource.id} className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-                <div className="aspect-video bg-gray-100 rounded-t-lg overflow-hidden">
-                  <img
-                    src={resource.preview}
-                    alt={resource.title}
-                    className="w-full h-full object-contain p-4"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className="font-semibold text-gray-900 mb-2">{resource.title}</h3>
-                  <p className="text-gray-600 text-sm mb-4">{resource.description}</p>
-                  <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
-                    <span>{resource.format}</span>
-                    <span>{resource.size}</span>
-                  </div>
-                  <a
-                    href={resource.downloadUrl}
-                    className="w-full bg-amber-500 text-white py-2 px-4 rounded-lg hover:bg-amber-600 transition-colors duration-300 flex items-center justify-center space-x-2"
-                  >
-                    <FaDownload className="w-4 h-4" />
-                    <span>Download</span>
+              <div key={resource.id} className="flex flex-col items-start rounded-3xl bg-white p-6 shadow-sm">
+                <span className="text-sm font-semibold text-corporate-ocean">{resource.format}</span>
+                <h3 className="mt-3 text-xl font-semibold">{resource.title}</h3>
+                <p className="mb-6 mt-2 text-gray-600">{resource.description}</p>
+                {resource.downloadUrl ? (
+                  <a className="action-primary mt-auto" href={resource.downloadUrl} download>
+                    <FaDownload aria-hidden="true" /> Download
                   </a>
-                </div>
+                ) : (
+                  <a className="site-text-link mt-auto" href={'mailto:helpdesk@neuraltale.com?subject=' + encodeURIComponent('Media request for ' + resource.title)}>
+                    <FaEnvelope aria-hidden="true" /> Request by email
+                  </a>
+                )}
               </div>
             ))}
           </div>
@@ -382,7 +294,7 @@ const Press = () => {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Brand Colors
             </h2>
             <p className="text-lg text-gray-600">
@@ -392,9 +304,9 @@ const Press = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { name: 'Golden Yellow', hex: '#FFC107', rgb: 'RGB(255, 193, 7)', bgClass: 'bg-amber-500' },
+              { name: 'Golden Yellow', hex: '#FFC107', rgb: 'RGB(255, 193, 7)', bgClass: 'bg-[#FFC107]' },
               { name: 'Navy Blue', hex: '#002855', rgb: 'RGB(0, 40, 85)', bgClass: 'bg-[#002855]' },
-              { name: 'Teal', hex: '#00838F', rgb: 'RGB(0, 131, 143)', bgClass: 'bg-teal-600' },
+              { name: 'Teal', hex: '#00838F', rgb: 'RGB(0, 131, 143)', bgClass: 'bg-[#00838F]' },
               { name: 'Cream', hex: '#F5E6D3', rgb: 'RGB(245, 230, 211)', bgClass: 'bg-[#F5E6D3]' }
             ].map((color, index) => (
               <div key={index} className="text-center">
@@ -411,10 +323,10 @@ const Press = () => {
       </section>
 
       {/* Press Releases */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-corporate-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Press Releases
             </h2>
             <p className="text-lg text-gray-600">
@@ -439,11 +351,11 @@ const Press = () => {
                   </div>
                   <div className="mt-4 md:mt-0 md:ml-6">
                     <a
-                      href={release.downloadUrl}
-                      className="inline-flex items-center space-x-2 bg-amber-500 text-white px-4 py-2 rounded-lg hover:bg-amber-600 transition-colors duration-300"
+                      href={'mailto:helpdesk@neuraltale.com?subject=' + encodeURIComponent('Press release request for ' + release.title)}
+                      className="inline-flex items-center space-x-2 bg-corporate-primary text-white px-4 py-2 rounded-lg hover:bg-corporate-ocean transition-colors duration-300"
                     >
-                      <FaDownload className="w-4 h-4" />
-                      <span>Download PDF</span>
+                      <FaEnvelope aria-hidden="true" />
+                      <span>Request PDF</span>
                     </a>
                   </div>
                 </div>
@@ -457,7 +369,7 @@ const Press = () => {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Awards & Recognition
             </h2>
             <p className="text-lg text-gray-600">
@@ -473,7 +385,7 @@ const Press = () => {
                 </div>
                 <h3 className="font-semibold text-gray-900 mb-2">{award.title}</h3>
                 <p className="text-gray-600 mb-1">{award.organization}</p>
-                <p className="text-amber-500 font-medium">{award.year}</p>
+                <p className="text-corporate-ocean font-medium">{award.year}</p>
               </div>
             ))}
           </div>
@@ -481,9 +393,9 @@ const Press = () => {
       </section>
 
       {/* Media Contact */}
-      <section id="contact" className="py-16 bg-[#002855] text-white">
+      <section id="contact" className="py-16 bg-corporate-primary text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-6">
             Media Inquiries
           </h2>
           <p className="text-xl text-gray-300 mb-8">
@@ -492,29 +404,29 @@ const Press = () => {
           </p>
 
           <div className="grid md:grid-cols-2 gap-8 text-left">
-            <div className="bg-gray-800 rounded-lg p-6">
+            <div className="bg-corporate-deep rounded-lg p-6">
               <h3 className="font-semibold text-white mb-4">General Media Inquiries</h3>
               <div className="space-y-3">
                 <div className="flex items-center space-x-3">
-                  <FaEnvelope className="w-5 h-5 text-amber-400" />
+                  <FaEnvelope className="w-5 h-5 text-corporate-gold" />
                   <span>helpdesk@neuraltale.com</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <FaPhone className="w-5 h-5 text-amber-400" />
+                  <FaPhone className="w-5 h-5 text-corporate-gold" />
                   <span>+255 653 520 829</span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-gray-800 rounded-lg p-6">
+            <div className="bg-corporate-deep rounded-lg p-6">
               <h3 className="font-semibold text-white mb-4">CEO Interviews</h3>
               <div className="space-y-3">
                 <div className="flex items-center space-x-3">
-                  <FaEnvelope className="w-5 h-5 text-amber-400" />
+                  <FaEnvelope className="w-5 h-5 text-corporate-gold" />
                   <span>juliusntale@neuraltale.com</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <FaLinkedin className="w-5 h-5 text-amber-400" />
+                  <FaLinkedin className="w-5 h-5 text-corporate-gold" />
                   <span>linkedin.com/in/juliusntale</span>
                 </div>
               </div>

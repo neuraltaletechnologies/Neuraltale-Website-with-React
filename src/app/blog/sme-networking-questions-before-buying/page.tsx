@@ -1044,7 +1044,7 @@ Print this checklist for your vendor meetings:
 
 **About the Author**: Julius Ntale has helped over 200 SMEs in Tanzania implement networking solutions. His approach focuses on business outcomes rather than just technical specifications.
   `,
-  image: '/blog/sme-networking-questions-guide.jpg',
+  image: '/enterprise-it.webp',
   author: {
     name: 'Julius Ntale',
     avatar: '/team/julius-ntale.jpg',
@@ -1083,7 +1083,7 @@ Print this checklist for your vendor meetings:
       },
       "datePublished": "2025-01-05",
       "dateModified": "2025-01-05",
-      "image": "https://neuraltale.com/blog/sme-networking-questions-guide.jpg",
+      "image": "https://neuraltale.com/enterprise-it.webp",
       "url": "https://neuraltale.com/blog/sme-networking-questions-before-buying/"
     }
   }

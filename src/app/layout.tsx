@@ -1,5 +1,6 @@
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { DM_Sans, Inter } from 'next/font/google'
 import '../styles/globals.css'
+import '../styles/site.css'
 import { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import Navbar from '@/components/layout/Navbar'
@@ -7,6 +8,7 @@ import Footer from '@/components/layout/Footer'
 import CookieConsent from '@/components/ui/CookieConsent'
 import Script from 'next/script'
 
+const display = DM_Sans({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
 const inter = Inter({ 
   subsets: ['latin'], 
   variable: '--font-inter',
@@ -15,15 +17,6 @@ const inter = Inter({
   preload: true,
   adjustFontFallback: true,
   fallback: ['system-ui', 'arial'],
-})
-const jetbrainsMono = JetBrains_Mono({ 
-  subsets: ['latin'], 
-  variable: '--font-jetbrains',
-  weight: ['400', '500'],
-  display: 'swap',
-  preload: false,
-  adjustFontFallback: true,
-  fallback: ['monospace'],
 })
 
 export const metadata: Metadata = {
@@ -181,6 +174,7 @@ export const metadata: Metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
+  themeColor: '#F5E6D3',
 }
 
 export default function RootLayout({
@@ -189,7 +183,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -229,7 +223,7 @@ export default function RootLayout({
           />
         )}
       </head>
-      <body className={`${inter.variable} ${jetbrainsMono.variable} font-inter bg-white text-gray-900 antialiased`}>
+      <body className={`${display.variable} ${inter.variable} font-inter bg-white text-gray-900 antialiased`}>
         {/* Google Tag Manager (noscript) - Only in production */}
         {process.env.NODE_ENV === 'production' && (
           <noscript>

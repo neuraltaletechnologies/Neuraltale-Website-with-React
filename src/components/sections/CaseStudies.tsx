@@ -1,5 +1,7 @@
 'use client'
 
+import { BriefcaseBusiness } from 'lucide-react'
+import PageIntro from './PageIntro'
 import { useState } from 'react'
 import Link from 'next/link'
 import { 
@@ -17,7 +19,6 @@ import {
 
 const CaseStudiesPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('all')
-  const [selectedCase, setSelectedCase] = useState<any>(null)
 
   const categories = [
     { id: 'all', name: 'All Industries', icon: FaBuilding },
@@ -187,6 +188,8 @@ const CaseStudiesPage = () => {
     }
   ]
 
+  const [selectedCase, setSelectedCase] = useState<typeof caseStudies[number] | null>(null)
+
   const filteredCases = selectedCategory === 'all' 
     ? caseStudies 
     : caseStudies.filter(caseStudy => caseStudy.category === selectedCategory)
@@ -195,40 +198,18 @@ const CaseStudiesPage = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="relative py-20 bg-[#002855] text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[#002855]/20" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Real Results, Real Impact
-            </h1>
-            <p className="text-xl md:text-2xl text-teal-100 max-w-4xl mx-auto mb-8">
-              Discover how businesses across Tanzania have transformed their operations 
-              and achieved remarkable results with our technology solutions.
-            </p>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-              {[
-                { label: 'Projects Delivered', value: '500+' },
-                { label: 'Industries Served', value: '4+' },
-                { label: 'Client Satisfaction', value: '96%' },
-                { label: 'Average ROI', value: '257%' }
-              ].map((stat, index) => (
-                <div key={index} className="text-center">
-                  <div className="text-3xl font-bold text-white">{stat.value}</div>
-                  <div className="text-sm text-teal-200">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageIntro
+        title="Our"
+        highlight="work"
+        description="Explore Neuraltale projects and see how businesses use our systems to manage sales, connect guests and serve customers."
+        icon={BriefcaseBusiness}
+      />
 
       {/* Featured Case Studies */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-corporate-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Featured Success Stories
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -238,13 +219,13 @@ const CaseStudiesPage = () => {
 
           <div className="grid lg:grid-cols-2 gap-8">
             {featuredCases.map((caseStudy) => (
-              <div key={caseStudy.id} className="bg-white rounded-2xl shadow-lg overflow-hidden">
+              <div key={caseStudy.id} className="bg-white rounded-3xl shadow-sm border border-corporate-border overflow-hidden">
                 <div className="p-8">
                   <div className="flex items-center mb-4">
-                    <div className="p-2 bg-amber-100 rounded-lg mr-3">
+                    <div className="p-2 bg-corporate-mist rounded-lg mr-3">
                       {categories.find(cat => cat.id === caseStudy.category)?.icon && (() => {
                         const IconComponent = categories.find(cat => cat.id === caseStudy.category)?.icon;
-                        return IconComponent ? <IconComponent className="w-6 h-6 text-amber-500" /> : null;
+                        return IconComponent ? <IconComponent className="w-6 h-6 text-corporate-ocean" /> : null;
                       })()}
                     </div>
                     <div>
@@ -258,14 +239,14 @@ const CaseStudiesPage = () => {
 
                   <div className="grid grid-cols-2 gap-4 mb-6">
                     {caseStudy.results.slice(0, 4).map((result, index) => (
-                      <div key={index} className="text-center p-3 bg-gray-50 rounded-lg">
-                        <div className="text-2xl font-bold text-amber-500">{result.value}</div>
+                      <div key={index} className="text-center p-3 bg-corporate-paper rounded-lg">
+                        <div className="text-2xl font-bold text-corporate-ocean">{result.value}</div>
                         <div className="text-xs text-gray-600">{result.metric}</div>
                       </div>
                     ))}
                   </div>
 
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center space-x-4 text-sm text-gray-500">
                       <div className="flex items-center">
                         <FaClock className="w-4 h-4 mr-1" />
@@ -278,7 +259,7 @@ const CaseStudiesPage = () => {
                     </div>
                     <button
                       onClick={() => setSelectedCase(caseStudy)}
-                      className="flex items-center space-x-2 text-amber-500 hover:text-amber-600 font-semibold"
+                      className="flex items-center space-x-2 text-corporate-ocean hover:text-corporate-primary font-semibold"
                     >
                       <span>Read Full Story</span>
                       <FaArrowRight className="w-4 h-4" />
@@ -295,7 +276,7 @@ const CaseStudiesPage = () => {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               All Case Studies
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -311,8 +292,8 @@ const CaseStudiesPage = () => {
                 onClick={() => setSelectedCategory(category.id)}
                 className={`flex items-center space-x-2 px-6 py-3 rounded-lg border-2 transition-all duration-300 ${
                   selectedCategory === category.id
-                    ? 'bg-amber-500 text-white border-amber-500'
-                    : 'bg-white text-gray-700 border-gray-300 hover:border-amber-300 hover:text-amber-500'
+                    ? 'bg-corporate-primary text-white border-corporate-primary'
+                    : 'bg-white text-gray-700 border-gray-300 hover:border-corporate-accent hover:text-corporate-ocean'
                 }`}
               >
                 <category.icon className="w-5 h-5" />
@@ -344,8 +325,8 @@ const CaseStudiesPage = () => {
 
                   <div className="grid grid-cols-2 gap-2 mb-4">
                     {caseStudy.results.slice(0, 2).map((result, index) => (
-                      <div key={index} className="text-center p-2 bg-gray-50 rounded-lg">
-                        <div className="text-lg font-bold text-amber-500">{result.value}</div>
+                      <div key={index} className="text-center p-2 bg-corporate-paper rounded-lg">
+                        <div className="text-lg font-bold text-corporate-ocean">{result.value}</div>
                         <div className="text-xs text-gray-600">{result.metric}</div>
                       </div>
                     ))}
@@ -353,7 +334,7 @@ const CaseStudiesPage = () => {
 
                   <button
                     onClick={() => setSelectedCase(caseStudy)}
-                    className="w-full bg-amber-500 text-white py-2 rounded-lg hover:bg-amber-600 transition-colors duration-300"
+                    className="w-full bg-corporate-primary text-white py-2 rounded-lg hover:bg-corporate-ocean transition-colors duration-300"
                   >
                     View Details
                   </button>
@@ -366,7 +347,7 @@ const CaseStudiesPage = () => {
 
       {/* Modal for Case Study Details */}
       {selectedCase && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-[#002855] bg-opacity-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-corporate-primary bg-opacity-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-8">
               <div className="flex justify-between items-start mb-6">
@@ -375,6 +356,7 @@ const CaseStudiesPage = () => {
                   <p className="text-lg text-gray-600">{selectedCase.client} • {selectedCase.location}</p>
                 </div>
                 <button
+                  aria-label="Close case study"
                   onClick={() => setSelectedCase(null)}
                   className="text-gray-400 hover:text-gray-600 text-2xl"
                 >
@@ -393,7 +375,7 @@ const CaseStudiesPage = () => {
                   <h3 className="text-lg font-semibold text-gray-900 mb-3">Technologies Used</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedCase.technologies.map((tech: string, index: number) => (
-                      <span key={index} className="px-3 py-1 bg-amber-100 text-[#002855] text-sm rounded-full">
+                      <span key={index} className="px-3 py-1 bg-corporate-mist text-corporate-primary text-sm rounded-full">
                         {tech}
                       </span>
                     ))}
@@ -403,17 +385,17 @@ const CaseStudiesPage = () => {
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-4">Results Achieved</h3>
                   <div className="grid grid-cols-2 gap-4 mb-6">
-                    {selectedCase.results.map((result: any, index: number) => (
+                    {selectedCase.results.map((result, index) => (
                       <div key={index} className="text-center p-4 border border-gray-200 rounded-lg">
-                        <div className="text-2xl font-bold text-amber-500">{result.value}</div>
+                        <div className="text-2xl font-bold text-corporate-ocean">{result.value}</div>
                         <div className="text-sm text-gray-600">{result.metric}</div>
                         <div className="text-xs text-gray-500">{result.period}</div>
                       </div>
                     ))}
                   </div>
 
-                  <div className="bg-gray-50 p-4 rounded-lg">
-                    <FaQuoteLeft className="w-6 h-6 text-amber-500 mb-2" />
+                  <div className="bg-corporate-paper p-4 rounded-lg">
+                    <FaQuoteLeft className="w-6 h-6 text-corporate-ocean mb-2" />
                     <p className="text-gray-700 italic mb-3">"{selectedCase.testimonial.quote}"</p>
                     <div className="text-sm">
                       <div className="font-semibold text-gray-900">{selectedCase.testimonial.author}</div>
@@ -429,7 +411,7 @@ const CaseStudiesPage = () => {
                     href={selectedCase.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-6 py-3 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition-colors duration-300 flex items-center justify-center space-x-2"
+                    className="px-6 py-3 bg-corporate-primary text-white rounded-lg hover:bg-teal-700 transition-colors duration-300 flex items-center justify-center space-x-2"
                   >
                     <FaArrowRight className="w-4 h-4" />
                     <span>Visit Website</span>
@@ -437,15 +419,23 @@ const CaseStudiesPage = () => {
                 )}
                 <Link
                   href="/contact"
-                  className="px-6 py-3 bg-amber-500 text-white rounded-lg hover:bg-amber-600 transition-colors duration-300 flex items-center justify-center space-x-2"
+                  className="px-6 py-3 bg-corporate-primary text-white rounded-lg hover:bg-corporate-ocean transition-colors duration-300 flex items-center justify-center space-x-2"
                 >
                   <FaCalendarAlt className="w-4 h-4" />
                   <span>Start Your Project</span>
                 </Link>
-                <button className="px-6 py-3 border border-amber-500 text-amber-500 rounded-lg hover:bg-amber-50 transition-colors duration-300 flex items-center justify-center space-x-2">
+                <a
+                  download={selectedCase.client + ' - Neuraltale.txt'}
+                  href={'data:text/plain;charset=utf-8,' + encodeURIComponent([
+                    selectedCase.title, selectedCase.client, selectedCase.location,
+                    selectedCase.challenge, selectedCase.solution,
+                    ...selectedCase.results.map(result => [result.metric, result.value, result.period].join(' ')),
+                    selectedCase.technologies.join(', '),
+                  ].join('\n\n'))}
+                  className="px-6 py-3 border border-corporate-primary text-corporate-ocean rounded-lg hover:bg-corporate-paper transition-colors duration-300 flex items-center justify-center space-x-2">
                   <FaDownload className="w-4 h-4" />
                   <span>Download Case Study</span>
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -453,25 +443,25 @@ const CaseStudiesPage = () => {
       )}
 
       {/* CTA Section */}
-      <section className="py-16 bg-teal-600">
+      <section className="py-16 bg-corporate-primary">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Ready to Become Our Next Success Story?
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-6">
+            What would you like to build?
           </h2>
-          <p className="text-xl text-teal-100 mb-8">
+          <p className="text-xl text-corporate-light mb-8">
             Join the businesses that have transformed their operations and achieved 
             remarkable growth with our technology solutions.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/contact"
-              className="px-8 py-4 bg-white text-amber-500 font-bold rounded-lg hover:bg-gray-100 transition-colors duration-300"
+              className="px-8 py-4 bg-white text-corporate-ocean font-bold rounded-full hover:bg-gray-100 transition-colors duration-300"
             >
-              Start Your Transformation
+              Discuss your project
             </Link>
             <Link
               href="/solutions"
-              className="px-8 py-4 border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-amber-500 transition-colors duration-300"
+              className="px-8 py-4 border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-corporate-ocean transition-colors duration-300"
             >
               Explore Solutions
             </Link>

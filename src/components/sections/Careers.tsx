@@ -1,5 +1,7 @@
 'use client'
 
+import { UsersRound } from 'lucide-react'
+import PageIntro from './PageIntro'
 import { useState } from 'react'
 import Link from 'next/link'
 import {
@@ -243,40 +245,18 @@ const CareersPage = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="relative py-20 bg-teal-900 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[#002855]/20" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Join Our Innovation Team
-            </h1>
-            <p className="text-xl md:text-2xl text-amber-50 max-w-4xl mx-auto mb-8">
-              Build your career with Tanzania's leading technology solutions company.
-              Help businesses transform and grow through innovative technology.
-            </p>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-              {[
-                { label: 'Team Members', value: '50+' },
-                { label: 'Open Positions', value: '12' },
-                { label: 'Avg Experience', value: '5+ Years' },
-                { label: 'Employee Satisfaction', value: '94%' }
-              ].map((stat, index) => (
-                <div key={index} className="text-center">
-                  <div className="text-3xl font-bold text-white">{stat.value}</div>
-                  <div className="text-sm text-gray-300">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageIntro
+        title="Join our"
+        highlight="team"
+        description="Explore open roles and help us build and support technology for businesses across Tanzania."
+        icon={UsersRound}
+      />
 
       {/* Why Work With Us */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-corporate-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Why Choose NeuralTale as Your Career Destination?
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -288,7 +268,7 @@ const CareersPage = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {companyBenefits.map((benefit, index) => (
               <div key={index} className="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
-                <div className="w-12 h-12 bg-amber-50 rounded-lg flex items-center justify-center mb-4">
+                <div className="w-12 h-12 bg-corporate-paper rounded-lg flex items-center justify-center mb-4">
                   <benefit.icon className="w-6 h-6 text-teal-600" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">{benefit.title}</h3>
@@ -303,7 +283,7 @@ const CareersPage = () => {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Current Open Positions
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -319,8 +299,8 @@ const CareersPage = () => {
                 key={dept.id}
                 onClick={() => setSelectedDepartment(dept.id)}
                 className={`px-6 py-3 rounded-lg border-2 transition-all duration-300 ${selectedDepartment === dept.id
-                    ? 'bg-[#002855] text-white border-[#002855]'
-                    : 'bg-white text-gray-700 border-gray-300 hover:border-amber-400 hover:text-amber-500'
+                    ? 'bg-corporate-primary text-white border-corporate-primary'
+                    : 'bg-white text-gray-700 border-gray-300 hover:border-corporate-accent hover:text-corporate-ocean'
                   }`}
               >
                 <span className="font-medium">{dept.name}</span>
@@ -353,7 +333,7 @@ const CareersPage = () => {
                   </div>
                   <button
                     onClick={() => setApplicationForm({ ...applicationForm, position: position.title })}
-                    className="mt-4 lg:mt-0 bg-[#002855] text-white px-6 py-2 rounded-lg hover:bg-[#001a3a] transition-colors duration-300 flex items-center space-x-2"
+                    className="mt-4 lg:mt-0 bg-corporate-primary text-white px-6 py-2 rounded-lg hover:bg-[#001a3a] transition-colors duration-300 flex items-center space-x-2"
                   >
                     <span>Apply Now</span>
                     <FaArrowRight className="w-4 h-4" />
@@ -404,10 +384,10 @@ const CareersPage = () => {
       </section>
 
       {/* Application Form */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-corporate-paper">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Apply for a Position
             </h2>
             <p className="text-lg text-gray-600">
@@ -415,7 +395,7 @@ const CareersPage = () => {
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-lg p-8">
+          <div className="bg-white rounded-3xl shadow-sm border border-corporate-border p-8">
             <form onSubmit={handleApplicationSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
@@ -425,7 +405,7 @@ const CareersPage = () => {
                   <select
                     value={applicationForm.position}
                     onChange={(e) => setApplicationForm({ ...applicationForm, position: e.target.value })}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-400 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-corporate-accent focus:border-transparent"
                     required
                   >
                     <option value="">Select a position</option>
@@ -444,7 +424,7 @@ const CareersPage = () => {
                     type="text"
                     value={applicationForm.name}
                     onChange={(e) => setApplicationForm({ ...applicationForm, name: e.target.value })}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-400 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-corporate-accent focus:border-transparent"
                     required
                   />
                 </div>
@@ -459,7 +439,7 @@ const CareersPage = () => {
                     type="email"
                     value={applicationForm.email}
                     onChange={(e) => setApplicationForm({ ...applicationForm, email: e.target.value })}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-400 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-corporate-accent focus:border-transparent"
                     required
                   />
                 </div>
@@ -471,7 +451,7 @@ const CareersPage = () => {
                     type="tel"
                     value={applicationForm.phone}
                     onChange={(e) => setApplicationForm({ ...applicationForm, phone: e.target.value })}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-400 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-corporate-accent focus:border-transparent"
                     required
                   />
                 </div>
@@ -484,7 +464,7 @@ const CareersPage = () => {
                 <select
                   value={applicationForm.experience}
                   onChange={(e) => setApplicationForm({ ...applicationForm, experience: e.target.value })}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-400 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-corporate-accent focus:border-transparent"
                   required
                 >
                   <option value="">Select experience level</option>
@@ -504,7 +484,7 @@ const CareersPage = () => {
                   value={applicationForm.coverLetter}
                   onChange={(e) => setApplicationForm({ ...applicationForm, coverLetter: e.target.value })}
                   rows={6}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-400 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-corporate-accent focus:border-transparent"
                   placeholder="Tell us about yourself, your experience, and why you're interested in joining our team..."
                   required
                 />
@@ -513,7 +493,7 @@ const CareersPage = () => {
               <div className="text-center">
                 <button
                   type="submit"
-                  className="bg-[#002855] text-white px-8 py-4 rounded-lg hover:bg-[#001a3a] transition-colors duration-300 flex items-center space-x-2 mx-auto"
+                  className="bg-corporate-primary text-white px-8 py-4 rounded-lg hover:bg-[#001a3a] transition-colors duration-300 flex items-center space-x-2 mx-auto"
                 >
                   <span>Submit Application</span>
                   <FaArrowRight className="w-4 h-4" />
@@ -530,7 +510,7 @@ const CareersPage = () => {
       {/* Contact HR */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-6">
             Have Questions About Careers?
           </h2>
           <p className="text-lg text-gray-600 mb-8">
@@ -538,14 +518,14 @@ const CareersPage = () => {
             company culture, or the application process.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <div className="flex items-center justify-center space-x-3 bg-gray-50 px-6 py-4 rounded-lg">
+            <div className="flex items-center justify-center space-x-3 bg-corporate-paper px-6 py-4 rounded-lg">
               <FaEnvelope className="w-5 h-5 text-teal-600" />
               <div>
                 <div className="font-semibold text-gray-900">Email HR</div>
                 <div className="text-sm text-gray-600">juliusntale@neuraltale.com</div>
               </div>
             </div>
-            <div className="flex items-center justify-center space-x-3 bg-gray-50 px-6 py-4 rounded-lg">
+            <div className="flex items-center justify-center space-x-3 bg-corporate-paper px-6 py-4 rounded-lg">
               <FaPhone className="w-5 h-5 text-teal-600" />
               <div>
                 <div className="font-semibold text-gray-900">Call HR</div>
@@ -554,7 +534,7 @@ const CareersPage = () => {
             </div>
             <Link
               href="/contact"
-              className="flex items-center justify-center space-x-3 bg-[#002855] text-white px-6 py-4 rounded-lg hover:bg-[#001a3a] transition-colors"
+              className="flex items-center justify-center space-x-3 bg-corporate-primary text-white px-6 py-4 rounded-lg hover:bg-[#001a3a] transition-colors"
             >
               <FaCalendarAlt className="w-5 h-5" />
               <span>Schedule a Call</span>

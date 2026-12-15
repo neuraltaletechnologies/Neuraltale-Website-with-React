@@ -1,5 +1,7 @@
 'use client'
 
+import { BookOpen } from 'lucide-react'
+import PageIntro from './PageIntro'
 import { useState } from 'react'
 import Link from 'next/link'
 import { 
@@ -8,10 +10,7 @@ import {
   FaUser,
   FaTag,
   FaArrowRight,
-  FaSearch,
-  FaWifi,
-  FaMobile,
-  FaNetworkWired
+  FaSearch
 } from 'react-icons/fa'
 
 const BlogList = () => {
@@ -22,7 +21,6 @@ const BlogList = () => {
     { id: 'all', name: 'All Posts', count: 4 },
     { id: 'networking', name: 'Networking', count: 2 },
     { id: 'mpesa', name: 'M-Pesa Integration', count: 1 },
-    { id: 'guides', name: 'Setup Guides', count: 4 },
     { id: 'domains', name: 'Domain & Web', count: 1 }
   ]
 
@@ -36,7 +34,7 @@ const BlogList = () => {
       author: 'Julius Ntale',
       publishDate: '2025-09-08',
       readTime: '12 min read',
-      category: 'guides',
+      category: 'domains',
       tags: ['Domain Registration', 'Business Guide', 'Website Setup', '.co.tz', 'Tanzania'],
       featured: true,
       image: '/og-image.png',
@@ -86,7 +84,7 @@ const BlogList = () => {
     },
     {
       id: 3,
-      slug: 'sme-networking-equipment-buying-guide',
+      slug: 'sme-networking-questions-before-buying',
       title: 'What SMEs Should Ask Before Buying Networking Gear',
       excerpt: 'Essential questions every small and medium enterprise should ask before purchasing network equipment. Avoid costly mistakes and choose the right solution for your business.',
       content: `Before investing in network infrastructure, SMEs need to ask the right questions. This guide helps you make informed decisions and avoid common pitfalls.`,
@@ -119,42 +117,18 @@ const BlogList = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="relative py-20 bg-[#002855] text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[#002855]/20" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Technology Insights & Guides
-            </h1>
-            <p className="text-xl md:text-2xl text-amber-100 max-w-4xl mx-auto mb-8">
-              Expert guides on network setup, M-Pesa integration, and technology solutions 
-              for businesses in Tanzania.
-            </p>
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
-              {[
-                { label: 'Technical Guides', value: '15+', icon: FaNetworkWired },
-                { label: 'Setup Tutorials', value: '25+', icon: FaWifi },
-                { label: 'Integration Tips', value: '10+', icon: FaMobile }
-              ].map((stat, index) => (
-                <div key={index} className="text-center">
-                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mx-auto mb-2">
-                    <stat.icon className="w-6 h-6 text-amber-300" />
-                  </div>
-                  <div className="text-2xl font-bold">{stat.value}</div>
-                  <div className="text-sm text-amber-200">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageIntro
+        title="Technology"
+        highlight="guides"
+        description="Practical advice on business Wi-Fi, website domains and M-Pesa integration in Tanzania."
+        icon={BookOpen}
+      />
 
       {/* Featured Posts */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-corporate-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Featured Articles
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -165,7 +139,7 @@ const BlogList = () => {
 
           <div className="grid lg:grid-cols-2 gap-8">
             {featuredPosts.map((post) => (
-              <article key={post.id} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <article key={post.id} className="bg-white rounded-3xl shadow-sm border border-corporate-border overflow-hidden hover:shadow-xl transition-shadow duration-300">
                 <div className="aspect-video bg-gray-200 relative">
                   <img 
                     src={post.image} 
@@ -173,13 +147,13 @@ const BlogList = () => {
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute top-4 left-4">
-                    <span className="bg-amber-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                    <span className="bg-corporate-primary text-white px-3 py-1 rounded-full text-sm font-medium">
                       Featured
                     </span>
                   </div>
                 </div>
                 <div className="p-8">
-                  <div className="flex items-center space-x-4 text-sm text-gray-500 mb-4">
+                  <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500 mb-4">
                     <div className="flex items-center">
                       <FaCalendarAlt className="w-4 h-4 mr-1" />
                       {new Date(post.publishDate).toLocaleDateString('en-US', { 
@@ -198,7 +172,7 @@ const BlogList = () => {
                     </div>
                   </div>
                   
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4 hover:text-amber-500 transition-colors">
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4 hover:text-corporate-ocean transition-colors">
                     <Link href={`/blog/${post.slug}`}>
                       {post.title}
                     </Link>
@@ -218,7 +192,7 @@ const BlogList = () => {
                     </div>
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="flex items-center space-x-2 text-amber-500 hover:text-amber-600 font-semibold"
+                      className="flex items-center space-x-2 text-corporate-ocean hover:text-corporate-primary font-semibold"
                     >
                       <span>Read More</span>
                       <FaArrowRight className="w-4 h-4" />
@@ -235,7 +209,7 @@ const BlogList = () => {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               All Articles
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -250,10 +224,11 @@ const BlogList = () => {
                 <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <input
                   type="text"
+                  aria-label="Search articles"
                   placeholder="Search articles..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-corporate-accent focus:border-transparent"
                 />
               </div>
             </div>
@@ -263,10 +238,10 @@ const BlogList = () => {
                 <button
                   key={category.id}
                   onClick={() => setSelectedCategory(category.id)}
-                  className={`px-4 py-2 rounded-lg border transition-all duration-300 ${
+                  className={`px-4 py-2 rounded-full border transition-all duration-300 ${
                     selectedCategory === category.id
-                      ? 'bg-amber-500 text-white border-amber-500'
-                      : 'bg-white text-gray-700 border-gray-300 hover:border-amber-300 hover:text-amber-500'
+                      ? 'bg-corporate-primary text-white border-corporate-primary'
+                      : 'bg-white text-gray-700 border-gray-300 hover:border-corporate-accent hover:text-corporate-ocean'
                   }`}
                 >
                   {category.name} ({category.count})
@@ -301,7 +276,7 @@ const BlogList = () => {
                     </div>
                   </div>
                   
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3 hover:text-amber-500 transition-colors line-clamp-2">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-3 hover:text-corporate-ocean transition-colors line-clamp-2">
                     <Link href={`/blog/${post.slug}`}>
                       {post.title}
                     </Link>
@@ -318,7 +293,7 @@ const BlogList = () => {
                     </div>
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="text-amber-500 hover:text-amber-600 text-sm font-medium"
+                      className="text-corporate-ocean hover:text-corporate-primary text-sm font-medium"
                     >
                       Read More →
                     </Link>
@@ -341,25 +316,25 @@ const BlogList = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-amber-500">
+      <section className="py-16 bg-corporate-primary">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-6">
             Need Help Implementing These Solutions?
           </h2>
-          <p className="text-xl text-amber-100 mb-8">
+          <p className="text-xl text-corporate-light mb-8">
             Our technical team can help you implement any of the solutions covered 
             in our blog posts. Get expert assistance today.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/contact"
-              className="px-8 py-4 bg-white text-amber-500 font-bold rounded-lg hover:bg-gray-100 transition-colors duration-300"
+              className="px-8 py-4 bg-white text-corporate-ocean font-bold rounded-full hover:bg-gray-100 transition-colors duration-300"
             >
               Get Technical Support
             </Link>
             <Link
               href="/services"
-              className="px-8 py-4 border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-amber-500 transition-colors duration-300"
+              className="px-8 py-4 border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-corporate-ocean transition-colors duration-300"
             >
               View Our Services
             </Link>

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react'
 import { useEmailForm, validateContactForm } from '@/hooks/useEmailForm'
 
-const contactInput = 'block w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-base text-[#0c2744] placeholder:text-slate-500 focus:border-[#102d4a] focus:ring-[#102d4a]'
+const contactInput = 'block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base text-corporate-primary placeholder:text-slate-500 focus:border-corporate-primary focus:ring-corporate-primary'
 
 export default function ContactForm() {
   const { isSubmitting, isSuccess, error, submitForm, resetForm } = useEmailForm()
@@ -30,28 +30,28 @@ export default function ContactForm() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="site-section scroll-mt-[4.5rem] bg-[#102d4a] text-white">
+    <section id="contact" aria-labelledby="contact-title" className="site-section scroll-mt-[4.5rem] bg-corporate-primary text-white">
       <div className="site-container grid gap-9 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
         <div className="lg:pt-5">
-          <p className="section-label text-[#ffd475]">Contact</p>
+          <p className="section-label text-corporate-gold">Contact</p>
           <h2 id="contact-title" className="section-title max-w-[12em] text-white">Let’s discuss your project</h2>
           <p className="mt-5 max-w-sm leading-7 text-slate-200">
             Tell us what you need and where you’re in the process. We’ll follow up to discuss how we can help.
           </p>
           <address className="mt-7 space-y-3 border-t border-white/20 pt-6 text-sm not-italic">
             <a href="mailto:helpdesk@neuraltale.com" className="flex w-fit items-center gap-3 hover:underline">
-              <Mail size={18} className="text-[#ffd475]" aria-hidden="true" /> helpdesk@neuraltale.com
+              <Mail size={18} className="text-corporate-gold" aria-hidden="true" /> helpdesk@neuraltale.com
             </a>
             <a href="tel:+255653520829" className="flex w-fit items-center gap-3 hover:underline">
-              <Phone size={18} className="text-[#ffd475]" aria-hidden="true" /> +255 653 520 829
+              <Phone size={18} className="text-corporate-gold" aria-hidden="true" /> +255 653 520 829
             </a>
             <Link href="/location" className="flex w-fit items-center gap-3 hover:underline">
-              <MapPin size={18} className="text-[#ffd475]" aria-hidden="true" /> Dar es Salaam, Tanzania
+              <MapPin size={18} className="text-corporate-gold" aria-hidden="true" /> Dar es Salaam, Tanzania
             </Link>
           </address>
         </div>
 
-        <div className="rounded-xl bg-white p-5 text-[#0c2744] sm:p-8">
+        <div className="rounded-[28px] bg-white p-5 text-corporate-primary sm:p-8">
           {isSuccess ? (
             <>
               <div role="status">
@@ -95,7 +95,7 @@ export default function ContactForm() {
                   <span>How can we help?</span>
                   <textarea name="message" rows={4} required className={contactInput} />
                 </label>
-                <button type="submit" className="inline-flex min-h-11 w-fit items-center gap-3 rounded-md bg-[#ffd475] px-5 text-sm font-semibold text-[#071a30] transition-colors hover:bg-[#ffe4a5] disabled:opacity-60 sm:col-span-2">
+                <button type="submit" className="inline-flex min-h-11 w-fit items-center gap-3 rounded-full bg-corporate-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-corporate-ocean disabled:opacity-60 sm:col-span-2">
                   {isSubmitting ? 'Sending…' : 'Send message'} <ArrowRight size={17} aria-hidden="true" />
                 </button>
               </fieldset>

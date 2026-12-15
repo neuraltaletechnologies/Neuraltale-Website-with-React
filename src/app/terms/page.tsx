@@ -1,3 +1,5 @@
+import PageIntro from '@/components/sections/PageIntro'
+import { FileText } from 'lucide-react'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -14,15 +16,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="bg-[#002855] text-white py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Terms of Service</h1>
-          <p className="text-xl text-amber-100">
-            Last Updated: January 11, 2026
-          </p>
-        </div>
-      </section>
+      <PageIntro title="Terms of" highlight="service" description="Last updated January 11, 2026" icon={FileText} />
 
       {/* Content Section */}
       <section className="py-16">

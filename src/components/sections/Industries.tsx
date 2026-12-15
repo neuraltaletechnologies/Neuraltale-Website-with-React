@@ -1,5 +1,7 @@
 'use client'
 
+import { Building2 } from 'lucide-react'
+import PageIntro from './PageIntro'
 import { useState } from 'react'
 import Link from 'next/link'
 import { 
@@ -7,10 +9,6 @@ import {
   FaHotel,
   FaGraduationCap,
   FaStore,
-  FaUsers,
-  FaChartLine,
-  FaGlobe,
-  FaHandshake,
   FaRocket,
   FaCheck,
   FaArrowRight
@@ -150,47 +148,20 @@ const IndustriesPage = () => {
     }
   ]
 
-  const overallStats = [
-    { label: 'Industries Served', value: '4+', icon: FaGlobe },
-    { label: 'Total Clients', value: '465+', icon: FaUsers },
-    { label: 'Average ROI', value: '257%', icon: FaChartLine },
-    { label: 'Client Satisfaction', value: '96%', icon: FaHandshake }
-  ]
-
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="relative py-20 bg-[#002855] text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[#002855]/20" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Industries We Serve
-            </h1>
-            <p className="text-xl md:text-2xl text-teal-100 max-w-4xl mx-auto mb-8">
-              Specialized technology solutions tailored for SMEs, Hospitality, Education, 
-              and Retail sectors across Tanzania.
-            </p>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-              {overallStats.map((stat, index) => (
-                <div key={index} className="text-center">
-                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mx-auto mb-2">
-                    <stat.icon className="w-6 h-6 text-teal-300" />
-                  </div>
-                  <div className="text-2xl font-bold">{stat.value}</div>
-                  <div className="text-sm text-teal-200">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageIntro
+        title="Industries we"
+        highlight="serve"
+        description="See how we help retailers, schools, hotels and small businesses across Tanzania run their daily operations."
+        icon={Building2}
+      />
 
       {/* Industries Overview */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-corporate-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Tailored Solutions for Every Sector
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -203,21 +174,22 @@ const IndustriesPage = () => {
             {industries.map((industry, index) => (
               <button
                 key={industry.id}
+                aria-pressed={activeIndustry === index}
                 onClick={() => setActiveIndustry(index)}
                 className={`p-6 rounded-xl border-2 transition-all duration-300 text-left ${
                   activeIndustry === index
-                    ? 'bg-amber-500 text-white border-amber-500 shadow-lg'
-                    : 'bg-white text-gray-700 border-gray-200 hover:border-amber-300 hover:shadow-md'
+                    ? 'bg-corporate-primary text-white border-corporate-primary shadow-lg'
+                    : 'bg-white text-gray-700 border-gray-200 hover:border-corporate-accent hover:shadow-md'
                 }`}
               >
                 <div className="flex items-center mb-4">
                   <industry.icon className={`w-8 h-8 mr-3 ${
-                    activeIndustry === index ? 'text-white' : 'text-amber-500'
+                    activeIndustry === index ? 'text-white' : 'text-corporate-ocean'
                   }`} />
-                  <h3 className="font-semibold text-lg">{industry.title.split(' ')[0]}</h3>
+                  <h3 className="font-semibold text-lg">{industry.id === 'sme' ? 'SMEs' : industry.title}</h3>
                 </div>
                 <p className={`text-sm ${
-                  activeIndustry === index ? 'text-amber-100' : 'text-gray-600'
+                  activeIndustry === index ? 'text-corporate-light' : 'text-gray-600'
                 }`}>
                   {industry.description}
                 </p>
@@ -226,13 +198,13 @@ const IndustriesPage = () => {
           </div>
 
           {/* Active Industry Details */}
-          <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+          <div className="bg-white rounded-3xl shadow-sm border border-corporate-border overflow-hidden">
             <div className="p-8 lg:p-12">
               <div className="flex items-center mb-8">
-                <div className="p-4 bg-amber-100 rounded-lg mr-6">
+                <div className="p-4 bg-corporate-mist rounded-lg mr-6">
                   {industries[activeIndustry] && (() => {
                     const IconComponent = industries[activeIndustry].icon;
-                    return <IconComponent className="w-10 h-10 text-amber-500" />;
+                    return <IconComponent className="w-10 h-10 text-corporate-ocean" />;
                   })()}
                 </div>
                 <div>
@@ -280,8 +252,8 @@ const IndustriesPage = () => {
                     <div className="space-y-3">
                       {industries[activeIndustry]?.benefits.map((benefit, index) => (
                         <div key={index} className="flex items-start space-x-3">
-                          <div className="w-6 h-6 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                            <FaRocket className="w-3 h-3 text-amber-500" />
+                          <div className="w-6 h-6 bg-corporate-mist rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <FaRocket className="w-3 h-3 text-corporate-ocean" />
                           </div>
                           <span className="text-gray-700">{benefit}</span>
                         </div>
@@ -289,7 +261,7 @@ const IndustriesPage = () => {
                     </div>
                   </div>
 
-                  <div className="bg-gray-50 rounded-lg p-6 mb-8">
+                  <div className="bg-corporate-paper rounded-lg p-6 mb-8">
                     <h5 className="font-semibold text-gray-900 mb-2">Success Story</h5>
                     <p className="text-sm text-gray-600 mb-2">
                       <strong>{industries[activeIndustry]?.caseStudy.client}</strong>
@@ -301,7 +273,7 @@ const IndustriesPage = () => {
 
                   <div className="grid grid-cols-3 gap-4 mb-8">
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-amber-500">
+                      <div className="text-2xl font-bold text-corporate-ocean">
                         {industries[activeIndustry]?.stats.clients}
                       </div>
                       <div className="text-sm text-gray-600">Clients Served</div>
@@ -323,14 +295,14 @@ const IndustriesPage = () => {
                   <div className="flex flex-col space-y-3">
                     <Link
                       href="/solutions"
-                      className="bg-amber-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors duration-300 flex items-center justify-center space-x-2"
+                      className="bg-corporate-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-corporate-ocean transition-colors duration-300 flex items-center justify-center space-x-2"
                     >
                       <span>View Solutions</span>
                       <FaArrowRight className="w-4 h-4" />
                     </Link>
                     <Link
                       href="/contact"
-                      className="border border-amber-500 text-amber-500 px-6 py-3 rounded-lg font-semibold hover:bg-amber-50 transition-colors duration-300 text-center"
+                      className="border border-corporate-primary text-corporate-ocean px-6 py-3 rounded-full font-semibold hover:bg-corporate-paper transition-colors duration-300 text-center"
                     >
                       Get Industry-Specific Quote
                     </Link>
@@ -346,7 +318,7 @@ const IndustriesPage = () => {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 mb-4">
               Why Industry Leaders Choose Neuraltale
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -373,7 +345,7 @@ const IndustriesPage = () => {
                 features: ['24/7 Support', 'Local Presence', 'Quick Response', 'Cultural Understanding']
               }
             ].map((reason, index) => (
-              <div key={index} className="bg-gray-50 rounded-lg p-6">
+              <div key={index} className="bg-corporate-paper rounded-lg p-6">
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">{reason.title}</h3>
                 <p className="text-gray-600 mb-4">{reason.description}</p>
                 <ul className="space-y-2">
@@ -391,25 +363,25 @@ const IndustriesPage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-amber-500">
+      <section className="py-16 bg-corporate-primary">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-6">
             Ready to Transform Your Industry?
           </h2>
-          <p className="text-xl text-amber-100 mb-8">
+          <p className="text-xl text-corporate-light mb-8">
             Join industry leaders who have already modernized their operations with our 
             specialized technology solutions.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/contact"
-              className="px-8 py-4 bg-white text-amber-500 font-bold rounded-lg hover:bg-gray-100 transition-colors duration-300"
+              className="px-8 py-4 bg-white text-corporate-ocean font-bold rounded-full hover:bg-gray-100 transition-colors duration-300"
             >
               Get Industry Consultation
             </Link>
             <Link
               href="/case-studies"
-              className="px-8 py-4 border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-amber-500 transition-colors duration-300"
+              className="px-8 py-4 border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-corporate-ocean transition-colors duration-300"
             >
               View Case Studies
             </Link>

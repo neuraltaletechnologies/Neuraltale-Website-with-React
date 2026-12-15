@@ -59,11 +59,17 @@ module.exports = {
   			dark: {
   				bg: '#FFFFFF',
   				card: '#FBF6F0',
-  				border: '#E8DDD0'
+          border: '#E8DDD0'
   			},
   			corporate: {
   				primary: '#002855',
   				accent: '#00838F',
+          gold: '#FFC107',
+          ocean: '#006570',
+          mist: '#E0F3F2',
+          paper: '#FBF6F0',
+          border: '#E8DDD0',
+          deep: '#001A3A',
   				text: '#002855',
   				muted: '#5A6B7D',
   				light: '#F5E6D3',

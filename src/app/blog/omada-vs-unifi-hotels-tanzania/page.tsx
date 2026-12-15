@@ -52,7 +52,6 @@ After deploying both systems across **50+ hotels** in Dar es Salaam, Zanzibar, a
 <div class="grid md:grid-cols-2 gap-6 my-8">
 <div class="bg-amber-50 border border-amber-200 p-6 rounded-lg">
 <div class="flex items-center mb-4">
-<img src="/images/omada-logo.png" alt="TP-Link Omada" class="w-12 h-12 mr-3" />
 <h3 class="text-[#002855] font-bold text-xl">TP-Link Omada</h3>
 </div>
 <div class="space-y-2 text-amber-600">
@@ -69,7 +68,6 @@ After deploying both systems across **50+ hotels** in Dar es Salaam, Zanzibar, a
 
 <div class="bg-teal-50 border border-teal-200 p-6 rounded-lg">
 <div class="flex items-center mb-4">
-<img src="/images/unifi-logo.png" alt="Ubiquiti UniFi" class="w-12 h-12 mr-3" />
 <h3 class="text-teal-800 font-bold text-xl">Ubiquiti UniFi</h3>
 </div>
 <div class="space-y-2 text-teal-700">
@@ -831,7 +829,7 @@ Ubiquiti UniFi Management
 
 </div>
   `,
-  image: '/blog/omada-vs-unifi-comparison.jpg',
+  image: '/enterprise-it.webp',
   author: {
     name: 'Julius Ntale',
     avatar: '/team/julius-ntale.jpg',
@@ -870,7 +868,7 @@ Ubiquiti UniFi Management
       },
       "datePublished": "2025-01-08",
       "dateModified": "2025-01-08",
-      "image": "https://neuraltale.com/blog/omada-vs-unifi-comparison.jpg",
+      "image": "https://neuraltale.com/enterprise-it.webp",
       "url": "https://neuraltale.com/blog/omada-vs-unifi-hotels-tanzania"
     }
   }

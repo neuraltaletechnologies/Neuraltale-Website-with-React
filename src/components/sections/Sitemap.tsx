@@ -1,5 +1,6 @@
 'use client'
 
+import PageIntro from './PageIntro'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { FileText, Home, Briefcase, Building, Users, Phone, HeadphonesIcon, Newspaper, Code, Layers, Factory } from 'lucide-react'
@@ -126,16 +127,16 @@ function SitemapItemComponent({ item, index, isChild = false }: SitemapItemProps
         href={item.href}
         className={`block p-6 rounded-xl border transition-all duration-300 hover:shadow-lg group ${
           isChild 
-            ? 'bg-gray-50 border-gray-200 hover:bg-gray-100 hover:border-gray-300' 
-            : 'bg-white border-gray-200 hover:bg-amber-50 hover:border-amber-300'
+            ? 'bg-corporate-paper border-gray-200 hover:bg-gray-100 hover:border-gray-300'
+            : 'bg-white border-gray-200 hover:bg-corporate-paper hover:border-corporate-accent'
         }`}
       >
         <div className="flex items-start space-x-4">
-          <div className={`p-3 rounded-lg ${isChild ? 'bg-gray-200' : 'bg-amber-100'} group-hover:scale-110 transition-transform`}>
-            <Icon className={`w-6 h-6 ${isChild ? 'text-gray-600' : 'text-amber-500'}`} />
+          <div className={`p-3 rounded-lg ${isChild ? 'bg-gray-200' : 'bg-corporate-mist'} group-hover:scale-110 transition-transform`}>
+            <Icon className={`w-6 h-6 ${isChild ? 'text-gray-600' : 'text-corporate-ocean'}`} />
           </div>
           <div className="flex-1">
-            <h3 className={`font-bold mb-2 group-hover:text-amber-500 transition-colors ${
+            <h3 className={`font-bold mb-2 group-hover:text-corporate-ocean transition-colors ${
               isChild ? 'text-lg text-gray-700' : 'text-xl text-gray-900'
             }`}>
               {item.title}
@@ -143,7 +144,7 @@ function SitemapItemComponent({ item, index, isChild = false }: SitemapItemProps
             <p className="text-gray-600 text-sm leading-relaxed">
               {item.description}
             </p>
-            <div className="mt-3 flex items-center text-amber-500 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="mt-3 flex items-center text-corporate-ocean text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
               Visit page →
             </div>
           </div>
@@ -169,22 +170,9 @@ function SitemapItemComponent({ item, index, isChild = false }: SitemapItemProps
 
 export default function Sitemap() {
   return (
-    <section className="py-20 bg-gray-50">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
-        >
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Site Map
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Navigate through all pages and sections of the NEURALTALE website. 
-            Discover our services, solutions, and resources.
-          </p>
-        </motion.div>
+    <section className="bg-corporate-paper">
+      <PageIntro title="Site" highlight="map" description="Find Neuraltale services, projects, company information and support." icon={Layers} />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
         {/* Sitemap Grid */}
         <div className="grid gap-6">
@@ -201,7 +189,7 @@ export default function Sitemap() {
           className="mt-16 text-center"
         >
           <p className="text-gray-500 text-sm">
-            Can't find what you're looking for? <Link href="/contact" className="text-amber-500 hover:underline">Contact us</Link> for assistance.
+            Can't find what you're looking for? <Link href="/contact" className="text-corporate-ocean hover:underline">Contact us</Link> for assistance.
           </p>
         </motion.div>
       </div>

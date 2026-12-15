@@ -15,7 +15,7 @@ const linkGroups = [
   {
     title: 'Company',
     links: [
-      { label: 'About us', href: '/about' },
+      { label: 'About us', href: '/#about' },
       { label: 'Case studies', href: '/case-studies' },
       { label: 'Careers', href: '/careers' },
       { label: 'Blog', href: '/blog' },
@@ -33,12 +33,12 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#071a30] text-slate-300">
+    <footer className="bg-corporate-deep text-slate-300">
       <div className="site-container">
         <div className="grid gap-x-8 gap-y-9 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_0.75fr_1fr] lg:py-16">
           <div className="sm:col-span-2 lg:col-span-1">
             <Link href="/" aria-label="Neuraltale home" className="inline-flex items-center gap-2 text-xl font-bold tracking-tight text-white">
-              <Image src="/logo.svg" alt="" width={34} height={34} className="rounded-md bg-white" />
+              <Image src="/logo.svg" alt="" width={34} height={34} className="rounded-full bg-white" />
               Neuraltale
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-6">Custom software, IT infrastructure, and equipment for businesses in Tanzania.</p>
@@ -79,7 +79,7 @@ export default function Footer() {
           <ul className="flex gap-1">
             {socialLinks.map(({ label, href, icon: Icon }) => (
               <li key={href}>
-                <a href={href} aria-label={label} className="grid size-9 place-items-center rounded-md hover:bg-white/10 hover:text-white">
+                <a href={href} aria-label={label} className="grid size-9 place-items-center rounded-full bg-white/10 hover:bg-corporate-ocean hover:text-white">
                   <Icon size={16} aria-hidden="true" />
                 </a>
               </li>

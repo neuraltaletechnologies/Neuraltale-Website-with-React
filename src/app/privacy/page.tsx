@@ -1,3 +1,5 @@
+import PageIntro from '@/components/sections/PageIntro'
+import { ShieldCheck } from 'lucide-react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -9,13 +11,10 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <main className="min-h-screen bg-gray-50 py-12">
-      <div className="container mx-auto px-4 max-w-4xl">
-        <div className="bg-white rounded-lg shadow-lg p-8 md:p-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-8">Privacy Policy</h1>
-          <p className="text-gray-600 mb-8">
-            <strong>Last updated:</strong> {new Date().toLocaleDateString()}
-          </p>
+    <main className="min-h-screen bg-corporate-paper pb-12">
+      <PageIntro title="Privacy" highlight="policy" description={'Last updated ' + new Date().toLocaleDateString()} icon={ShieldCheck} />
+      <div className="container mx-auto px-4 max-w-4xl mt-12">
+        <div className="bg-white rounded-3xl shadow-sm p-8 md:p-12">
 
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">1. Information We Collect</h2>

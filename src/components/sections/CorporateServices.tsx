@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import ServiceOverview from './ServiceOverview'
+import { useState, useEffect } from 'react'
 
 import { 
   FaCode, 
@@ -169,15 +170,26 @@ const CorporateServicesPage = () => {
   ]
 
   const categories = [
-    { id: 'all', name: 'All Services', icon: FaGlobe },
-    { id: 'enterprise', name: 'Enterprise Solutions', icon: FaBuilding },
+    { id: 'all', name: 'All services', icon: FaGlobe },
+    { id: 'enterprise', name: 'Enterprise', icon: FaBuilding },
     { id: 'infrastructure', name: 'Infrastructure', icon: FaDatabase },
     { id: 'development', name: 'Development', icon: FaCode },
     { id: 'consulting', name: 'Consulting', icon: FaLightbulb },
-    { id: 'equipment', name: 'Equipment Supply', icon: FaIndustry },
-    { id: 'security', name: 'Security Services', icon: FaShieldAlt },
-    { id: 'support', name: 'Managed Services', icon: FaBusinessTime }
+    { id: 'equipment', name: 'Equipment', icon: FaIndustry },
+    { id: 'security', name: 'Security', icon: FaShieldAlt },
+    { id: 'support', name: 'IT support', icon: FaBusinessTime }
   ]
+
+  // A footer link can target a service hidden by the active filter.
+  useEffect(() => {
+    const revealService = () => {
+      if (!window.location.hash) return
+      setSelectedCategory('all')
+      requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView())
+    }
+    window.addEventListener('hashchange', revealService)
+    return () => window.removeEventListener('hashchange', revealService)
+  }, [])
 
   const filteredServices = selectedCategory === 'all' 
     ? corporateServices 
@@ -191,58 +203,21 @@ const CorporateServicesPage = () => {
   return (
     <>
       <div className="min-h-screen bg-white">
-        {/* Hero Section */}
-        <section className="relative py-20 bg-[#002855] text-white overflow-hidden">
-          <div className="absolute inset-0 bg-[#002855]/20" />
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <h1 className="text-4xl md:text-6xl font-bold mb-6">
-                Professional Technology Services
-              </h1>
-              <p className="text-xl md:text-2xl text-amber-100 max-w-4xl mx-auto mb-8">
-                Comprehensive IT solutions and technology services designed for businesses, 
-                enterprises, and organizations seeking professional digital transformation.
-              </p>
-              <div className="flex flex-wrap justify-center gap-4 text-sm">
-                <div className="flex items-center space-x-2 bg-white/10 rounded-full px-4 py-2">
-                  <FaBusinessTime className="text-amber-300" />
-                  <span>Enterprise-Grade Solutions</span>
-                </div>
-                <div className="flex items-center space-x-2 bg-white/10 rounded-full px-4 py-2">
-                  <FaShieldAlt className="text-teal-300" />
-                  <span>Security & Compliance</span>
-                </div>
-                <div className="flex items-center space-x-2 bg-white/10 rounded-full px-4 py-2">
-                  <FaUsers className="text-yellow-300" />
-                  <span>Dedicated Support</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <ServiceOverview standalone />
 
-        {/* Service Categories */}
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Our Service Categories
-              </h2>
-              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                Choose from our comprehensive range of professional technology services 
-                tailored for businesses of all sizes.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap justify-center gap-4 mb-12">
+        <section id="all-services" className="bg-white pb-10 pt-12">
+          <div className="site-container">
+            <h2 className="mb-5 text-2xl font-semibold tracking-tight">All services</h2>
+            <div className="flex flex-wrap gap-2">
               {categories.map((category) => (
                 <button
                   key={category.id}
+                  aria-pressed={selectedCategory === category.id}
                   onClick={() => setSelectedCategory(category.id)}
-                  className={`flex items-center space-x-2 px-6 py-3 rounded-full border-2 transition-all duration-300 hover:scale-105 ${
+                  className={`flex items-center space-x-2 px-4 py-3 text-sm rounded-full border transition-all duration-300 hover:-translate-y-1 ${
                     selectedCategory === category.id
-                      ? 'bg-amber-500 text-white border-amber-500'
-                      : 'bg-white text-gray-700 border-gray-300 hover:border-amber-300 hover:text-amber-500'
+                      ? 'bg-corporate-primary text-white border-corporate-primary'
+                      : 'bg-white text-gray-700 border-gray-300 hover:border-corporate-accent hover:text-corporate-ocean'
                   }`}
                 >
                   <category.icon className="w-4 h-4" />
@@ -254,19 +229,19 @@ const CorporateServicesPage = () => {
         </section>
 
         {/* Services Grid */}
-        <section id="quote" className="scroll-mt-20 py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <section id="quote" className="scroll-mt-20 bg-white pb-16">
+          <div className="site-container">
+            <div className="grid items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
               {filteredServices.map((service) => (
                 <div
                   key={service.title}
                   id={service.category}
-                  className="scroll-mt-24 bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-xl hover:scale-105 transition-all duration-300"
+                  className="scroll-mt-24 bg-white rounded-3xl shadow-sm border border-corporate-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                 >
-                  <div className="p-8">
+                  <div className="p-6">
                     <div className="flex items-center mb-6">
-                      <div className="p-3 bg-amber-100 rounded-lg">
-                        <service.icon className="w-8 h-8 text-amber-500" />
+                      <div className="p-3 bg-corporate-mist rounded-lg">
+                        <service.icon className="w-8 h-8 text-corporate-ocean" />
                       </div>
                       <div className="ml-4">
                         <h3 className="text-xl font-bold text-gray-900">{service.title}</h3>
@@ -280,7 +255,7 @@ const CorporateServicesPage = () => {
 
                     <div className="space-y-4 mb-6">
                       <div className="flex items-center text-sm">
-                        <FaClock className="w-4 h-4 text-amber-500 mr-2" />
+                        <FaClock className="w-4 h-4 text-corporate-ocean mr-2" />
                         <span className="text-gray-600">Timeline: {service.timeline}</span>
                       </div>
                       <div className="flex items-center text-sm">
@@ -293,33 +268,25 @@ const CorporateServicesPage = () => {
                       </div>
                     </div>
 
-                    <div className="mb-6">
-                      <h4 className="font-semibold text-gray-900 mb-3">Key Features:</h4>
-                      <div className="space-y-2">
-                        {service.features.slice(0, 4).map((feature, featureIndex) => (
-                          <div key={featureIndex} className="flex items-start space-x-2">
-                            <FaCheckCircle className="w-4 h-4 text-teal-500 mt-0.5 flex-shrink-0" />
-                            <span className="text-sm text-gray-600">{feature}</span>
-                          </div>
+                    <details className="mb-6 border-y border-corporate-border py-4">
+                      <summary className="cursor-pointer font-semibold text-corporate-ocean">What’s included</summary>
+                      <ul className="mt-4 space-y-2">
+                        {service.features.map(feature => (
+                          <li key={feature} className="flex items-start gap-2 text-sm text-gray-600">
+                            <FaCheckCircle className="mt-0.5 shrink-0 text-teal-600" aria-hidden="true" />
+                            {feature}
+                          </li>
                         ))}
-                        {service.features.length > 4 && (
-                          <div className="text-sm text-amber-500 font-medium">
-                            +{service.features.length - 4} more features
-                          </div>
-                        )}
-                      </div>
-                    </div>
+                      </ul>
+                    </details>
 
                     <div className="flex space-x-3">
                       <button
                         onClick={() => handleQuoteRequest(service.title)}
-                        className="flex-1 bg-amber-500 text-white px-4 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors duration-300 flex items-center justify-center space-x-2"
+                        className="flex-1 bg-corporate-primary text-white px-4 py-3 rounded-full font-semibold hover:bg-corporate-ocean transition-colors duration-300 flex items-center justify-center space-x-2"
                       >
                         <span>Get Quote</span>
                         <FaArrowRight className="w-4 h-4" />
-                      </button>
-                      <button className="px-4 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
-                        Learn More
                       </button>
                     </div>
                   </div>
@@ -330,10 +297,10 @@ const CorporateServicesPage = () => {
         </section>
 
         {/* Why Choose NEURALTALE */}
-        <section className="py-16  bg-amber-500">
+        <section className="py-16 bg-corporate-primary">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-amber-100 mb-4">
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-corporate-light mb-4">
                 Why Choose NEURALTALE?
               </h2>
               <p className="text-lg text-white max-w-3xl mx-auto">
@@ -367,12 +334,12 @@ const CorporateServicesPage = () => {
               ].map((benefit, index) => (
                 <div
                   key={benefit.title}
-                  className="text-center hover:scale-105 transition-transform duration-300"
+                  className="text-center hover:-translate-y-1 transition-transform duration-300"
                 >
-                  <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <benefit.icon className="w-8 h-8 text-amber-500" />
+                  <div className="w-16 h-16 bg-corporate-mist rounded-full flex items-center justify-center mx-auto mb-4">
+                    <benefit.icon className="w-8 h-8 text-corporate-ocean" />
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">{benefit.title}</h3>
+                  <h3 className="text-xl font-semibold text-white mb-2">{benefit.title}</h3>
                   <p className="text-white">{benefit.description}</p>
                 </div>
               ))}
@@ -381,20 +348,19 @@ const CorporateServicesPage = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 bg-corporate-paper">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
-                Ready to Transform Your Business?
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-black mb-6">
+                Have a project in mind?
               </h2>
               <p className="text-xl text-gray-600 mb-8">
-                Let's discuss how NEURALTALE can help accelerate your digital transformation 
-                and drive business growth through technology.
+                Tell us what you need, your timeline and your budget.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={() => handleQuoteRequest('General Consultation')}
-                  className="px-8 py-4 bg-white text-amber-500 font-bold rounded-lg hover:bg-gray-100 transition-colors duration-300"
+                  className="action-primary"
                 >
                   Get Free Consultation
                 </button>

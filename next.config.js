@@ -3,7 +3,6 @@ const nextConfig = {
   // Cloudflare Pages static export configuration
   output: 'export',
   trailingSlash: true,
-  distDir: 'out',
   
   // Image optimization disabled for static export
   images: {
@@ -21,6 +20,7 @@ const nextConfig = {
   
   // React strict mode
   reactStrictMode: true,
+  devIndicators: false,
   
   // Compiler optimizations
   compiler: {

@@ -51,18 +51,18 @@ const BlogPost = ({ post }: BlogPostProps) => {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="bg-gray-50 py-8">
+      <header className="bg-corporate-paper py-8">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             href="/blog"
-            className="inline-flex items-center space-x-2 text-amber-500 hover:text-amber-600 mb-6"
+            className="inline-flex items-center space-x-2 text-corporate-ocean hover:text-corporate-primary mb-6"
           >
             <FaArrowLeft className="w-4 h-4" />
             <span>Back to Blog</span>
           </Link>
           
           <div className="mb-6">
-            <span className="bg-amber-100 text-[#002855] px-3 py-1 rounded-full text-sm font-medium">
+            <span className="bg-corporate-mist text-corporate-primary px-3 py-1 rounded-full text-sm font-medium">
               {post.category}
             </span>
           </div>
@@ -97,7 +97,7 @@ const BlogPost = ({ post }: BlogPostProps) => {
                 href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-400 hover:text-amber-400 transition-colors"
+                className="text-gray-400 hover:text-corporate-accent transition-colors"
                 title={`Share "${post.title}" on Twitter`}
                 aria-label={`Share this article "${post.title}" on Twitter`}
               >
@@ -107,7 +107,7 @@ const BlogPost = ({ post }: BlogPostProps) => {
                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-400 hover:text-amber-500 transition-colors"
+                className="text-gray-400 hover:text-corporate-ocean transition-colors"
                 title={`Share "${post.title}" on Facebook`}
                 aria-label={`Share this article "${post.title}" on Facebook`}
               >
@@ -117,7 +117,7 @@ const BlogPost = ({ post }: BlogPostProps) => {
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-400 hover:text-amber-600 transition-colors"
+                className="text-gray-400 hover:text-corporate-primary transition-colors"
                 title={`Share "${post.title}" on LinkedIn`}
                 aria-label={`Share this article "${post.title}" on LinkedIn`}
               >
@@ -164,9 +164,9 @@ const BlogPost = ({ post }: BlogPostProps) => {
               prose-li:text-gray-700 prose-li:my-2
               prose-strong:text-gray-900 prose-strong:font-semibold
               prose-code:bg-gray-100 prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:text-sm
-              prose-pre:bg-[#002855] prose-pre:text-white prose-pre:p-4 prose-pre:rounded-lg prose-pre:overflow-x-auto
-              prose-a:text-amber-500 prose-a:no-underline hover:prose-a:text-amber-600
-              prose-blockquote:border-l-4 prose-blockquote:border-amber-500 prose-blockquote:pl-4 prose-blockquote:italic"
+              prose-pre:bg-corporate-primary prose-pre:text-white prose-pre:p-4 prose-pre:rounded-lg prose-pre:overflow-x-auto
+              prose-a:text-corporate-ocean prose-a:no-underline hover:prose-a:text-corporate-primary
+              prose-blockquote:border-l-4 prose-blockquote:border-corporate-primary prose-blockquote:pl-4 prose-blockquote:italic"
           />
         </div>
       </article>
@@ -192,7 +192,7 @@ const BlogPost = ({ post }: BlogPostProps) => {
       </div>
 
       {/* CTA Section */}
-      <section className="bg-gray-50 py-16">
+      <section className="bg-corporate-paper py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
             Need Help Implementing This Solution?
@@ -203,13 +203,13 @@ const BlogPost = ({ post }: BlogPostProps) => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/contact"
-              className="px-8 py-3 bg-amber-500 text-white font-semibold rounded-lg hover:bg-amber-600 transition-colors duration-300"
+              className="px-8 py-3 bg-corporate-primary text-white font-semibold rounded-lg hover:bg-corporate-ocean transition-colors duration-300"
             >
               Get Expert Help
             </Link>
             <Link
               href="/services"
-              className="px-8 py-3 border border-amber-500 text-amber-500 font-semibold rounded-lg hover:bg-amber-50 transition-colors duration-300"
+              className="px-8 py-3 border border-corporate-primary text-corporate-ocean font-semibold rounded-lg hover:bg-corporate-paper transition-colors duration-300"
             >
               View Our Services
             </Link>
@@ -223,8 +223,8 @@ const BlogPost = ({ post }: BlogPostProps) => {
           <h2 className="text-2xl font-bold text-gray-900 mb-8">Related Articles</h2>
           <div className="grid md:grid-cols-2 gap-6">
             <Link href="/blog/omada-vs-unifi-hotels-tanzania" className="group">
-              <article className="bg-gray-50 rounded-lg p-6 hover:bg-gray-100 transition-colors">
-                <h3 className="font-semibold text-gray-900 mb-2 group-hover:text-amber-500">
+              <article className="bg-corporate-paper rounded-lg p-6 hover:bg-gray-100 transition-colors">
+                <h3 className="font-semibold text-gray-900 mb-2 group-hover:text-corporate-ocean">
                   Omada vs UniFi for Hotels in Tanzania
                 </h3>
                 <p className="text-gray-600 text-sm">
@@ -232,9 +232,9 @@ const BlogPost = ({ post }: BlogPostProps) => {
                 </p>
               </article>
             </Link>
-            <Link href="/blog/sme-networking-equipment-buying-guide" className="group">
-              <article className="bg-gray-50 rounded-lg p-6 hover:bg-gray-100 transition-colors">
-                <h3 className="font-semibold text-gray-900 mb-2 group-hover:text-amber-500">
+            <Link href="/blog/sme-networking-questions-before-buying" className="group">
+              <article className="bg-corporate-paper rounded-lg p-6 hover:bg-gray-100 transition-colors">
+                <h3 className="font-semibold text-gray-900 mb-2 group-hover:text-corporate-ocean">
                   What SMEs Should Ask Before Buying Networking Gear
                 </h3>
                 <p className="text-gray-600 text-sm">

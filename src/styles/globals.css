@@ -10,6 +10,13 @@
 [data-size="48"] { width: 48px; height: 48px; }
 
 :root {
+  --ink: theme('colors.corporate.primary');
+  --gold: theme('colors.corporate.gold');
+  --teal: theme('colors.corporate.accent');
+  --ocean: theme('colors.corporate.ocean');
+  --studio: theme('colors.corporate.light');
+  --paper: theme('colors.corporate.paper');
+
   --background: 34 33% 98%;
   --foreground: 212 100% 17%;
   --card: 34 40% 95%;
@@ -57,16 +64,16 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #002855;
+  background: var(--paper);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #FFC107;
+  background: var(--teal);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00838F;
+  background: var(--ink);
 }
 
 /* Glass morphism effect */
@@ -272,14 +279,14 @@ html {
   }
 
   .section-label {
-    @apply mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#75501d];
+    @apply mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-corporate-ocean;
   }
 
   .section-title {
-    @apply text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.12] tracking-[-0.045em] text-[#0c2744];
+    @apply text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.12] tracking-[-0.045em] text-corporate-primary;
   }
 
   .site-text-link {
-    @apply inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-[#0c2744] underline-offset-4 hover:underline;
+    @apply inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-corporate-ocean underline-offset-4 hover:underline;
   }
 }
